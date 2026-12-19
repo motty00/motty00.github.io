@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 LANG = "ja"  # 英語版を足すときは en を足し、出力先を docs/en/ にする
 SCREENSHOT_DISPLAY_WIDTH = 300
+THUMB_WIDTH = 240
 PLACEHOLDER_EMAIL = "CONTACT_EMAIL_PLACEHOLDER"
 REQUIRED_APP_KEYS = ["slug", "group", "app_store_id", "name", "short_name", "tagline",
                      "description", "features", "screenshots", "privacy_policy_url", "faq"]
@@ -98,6 +99,19 @@ def make_site_og_image(apps: list[dict], path: Path) -> None:
     canvas.save(path, optimize=True)
 
 
+def make_thumbnails(apps: list[dict]) -> None:
+    """トップの流れる帯に使う小さなスクショ(幅240px)。元の画像から docs/ にだけ作る"""
+    for app in apps:
+        app["thumbnails"] = []
+        for index, name in enumerate(app["screenshots"], start=1):
+            thumb = f"thumb-{index}.webp"
+            with Image.open(ROOT / "assets" / "images" / "apps" / app["slug"] / name) as image:
+                height = round(image.height * THUMB_WIDTH / image.width)
+                image.convert("RGB").resize((THUMB_WIDTH, height), Image.LANCZOS).save(
+                    OUT / "assets" / "images" / "apps" / app["slug"] / thumb, quality=72, method=6)
+            app["thumbnails"].append(thumb)
+
+
 def main() -> None:
     site = load_json(ROOT / "data" / "site.json")
     t = load_json(ROOT / "i18n" / f"{LANG}.json")
@@ -119,6 +133,7 @@ def main() -> None:
             fail(f"{name} がリポジトリの一番上にありません")
         shutil.copy2(source, OUT / name)
     make_site_og_image(apps, OUT / "assets" / "images" / "site" / "og.png")
+    make_thumbnails(apps)
 
     css_version = hashlib.sha256((ROOT / "assets" / "css" / "style.css").read_bytes()).hexdigest()[:8]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
@@ -136,7 +151,8 @@ def main() -> None:
     render("index.html", OUT / "index.html",
            page_title=t["site_title"], page_description=t["site_description"],
            canonical_url=f"{base_url}/", og_image=f"{base_url}/assets/images/site/og.png",
-           twitter_card="summary_large_image", groups=groups, apps=apps)
+           twitter_card="summary_large_image", groups=groups, apps=apps,
+           hero_apps=[next(a for a in apps if a["slug"] == s) for s in site.get("hero_apps", [])[:3]])
 
     for app in apps:
         others = [a for a in apps if a["slug"] != app["slug"] and a["group"] == app["group"]]

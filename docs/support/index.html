@@ -18,7 +18,19 @@
 <meta name="twitter:title" content="サポート | motty">
 <meta name="twitter:description" content="motty のiOSアプリのよくある質問と、お問い合わせ先です。">
 <meta name="twitter:image" content="https://motty00.github.io/assets/images/site/og.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=9a9e9285">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=88aaac27">
 </head>
 <body>
 <header class="site-header">
@@ -315,10 +327,20 @@
 </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <p><a href="/support/">サポート</a> · <a href="/privacy-policies/">プライバシーポリシー一覧</a></p>
-    <p class="fine">Apple、App Store、iPhone は Apple Inc. の商標です。</p>
-    <p class="fine">© 2026 motty</p>
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/#apps">アプリ</a>
+      <a href="/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
   </div>
 </footer>
 </body>

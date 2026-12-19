@@ -2,30 +2,58 @@
 {% from "_macros.html" import app_store_button with context %}
 {% block content %}
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">{{ t.hero_eyebrow }}</p>
-    <h1>{{ t.intro_heading }}</h1>
-    <p class="hero-lead">{{ t.intro_body }}</p>
-    <nav class="dock" aria-label="{{ t.dock_label }}">
-    {% for app in apps %}
-      <a href="#{{ app.slug }}" style="--accent: {{ app.accent }}">
-        <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="60" height="60">
-        <span>{{ app.short_name }}</span>
-      </a>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ t.hero_eyebrow }}</p>
+      <h1><span class="line">{{ t.hero_title_before }}</span><span class="line gradient-text">{{ t.hero_title_accent }}</span><span class="line">{{ t.hero_title_after }}</span></h1>
+      <p class="hero-lead">{{ t.intro_body }}</p>
+      <div class="hero-meta">
+        <a class="hero-cta" href="#apps">{{ t.hero_cta }}<span aria-hidden="true">↓</span></a>
+        <p class="hero-stat"><strong>{{ apps | length }}</strong>{{ t.hero_stat_unit }}の{{ t.hero_stat_apps }}</p>
+      </div>
+      <nav class="dock" aria-label="{{ t.dock_label }}">
+      {% for app in apps %}
+        <a href="#{{ app.slug }}" style="--accent: {{ app.accent }}" title="{{ app.short_name }}">
+          <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ app.short_name }}" width="52" height="52">
+        </a>
+      {% endfor %}
+      </nav>
+    </div>
+    <div class="hero-devices" aria-hidden="true">
+    {% for app in hero_apps %}
+      <div class="device device-hero device-hero-{{ loop.index }}" style="--accent: {{ app.accent }}">
+        <img src="/assets/images/apps/{{ app.slug }}/{{ app.screenshots[0] }}" alt="" width="300" height="{{ app.screenshot_height }}">
+      </div>
     {% endfor %}
-    </nav>
+    </div>
+  </div>
+</section>
+
+<section class="marquee" aria-label="{{ t.marquee_label }}">
+  <div class="marquee-track">
+  {% for copy in [1, 2] %}
+    {% for i in range(3) %}{% for app in apps %}
+    <a class="device device-mini" href="/apps/{{ app.slug }}/" {% if copy == 2 %}aria-hidden="true" tabindex="-1"{% endif %} style="--accent: {{ app.accent }}">
+      <img src="/assets/images/apps/{{ app.slug }}/{{ app.thumbnails[i] }}" alt="{{ t.screenshot_alt.format(name=app.short_name, n=i + 1) if copy == 1 else '' }}" width="120" height="{{ (app.screenshot_height * 0.4) | round | int }}" loading="lazy">
+    </a>
+    {% endfor %}{% endfor %}
+  {% endfor %}
   </div>
 </section>
 
 <div id="apps">
 {% for group in groups %}
   <section class="group wrap">
-    <header class="group-head">
-      <h2>{{ t['group_' ~ group.id] }}</h2>
-      <p>{{ t['group_' ~ group.id ~ '_note'] }}</p>
+    <header class="group-head reveal">
+      <span class="group-number">{{ '%02d' % loop.index }}</span>
+      <div>
+        <h2>{{ t['group_' ~ group.id] }}</h2>
+        <p>{{ t['group_' ~ group.id ~ '_note'] }}</p>
+      </div>
     </header>
     {% for app in group.apps %}
-    <article class="showcase" id="{{ app.slug }}" style="--accent: {{ app.accent }}">
+    <article class="showcase reveal" id="{{ app.slug }}" style="--accent: {{ app.accent }}">
       <div class="showcase-text">
         <div class="showcase-head">
           <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ t.icon_alt.format(name=app.short_name) }}" width="72" height="72" loading="lazy">
@@ -42,12 +70,12 @@
         </ul>
         <div class="showcase-actions">
           {{ app_store_button(app, 'small') }}
-          <a class="detail-link" href="/apps/{{ app.slug }}/">{{ t.detail_link }}<span aria-hidden="true"> →</span></a>
+          <a class="detail-link" href="/apps/{{ app.slug }}/">{{ t.detail_link }}<span aria-hidden="true">→</span></a>
         </div>
       </div>
       <a class="showcase-visual" href="/apps/{{ app.slug }}/" tabindex="-1" aria-hidden="true">
       {% for shot in app.screenshots[:3] %}
-        <img class="phone phone-{{ loop.index }}" src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="" width="300" height="{{ app.screenshot_height }}" loading="lazy">
+        <span class="device phone phone-{{ loop.index }}"><img src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="" width="300" height="{{ app.screenshot_height }}" loading="lazy"></span>
       {% endfor %}
       </a>
     </article>

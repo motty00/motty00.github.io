@@ -18,7 +18,19 @@
 <meta name="twitter:title" content="Git道場 − 図で学ぶGit入門 | motty">
 <meta name="twitter:description" content="コマンドを打つと、コミットとブランチの図がその場で動く。はじめてのGitを、手を動かして覚える初心者向けアプリです。レベル1〜4の30レッスンは無料で、PCに何も入れずに始められます。">
 <meta name="twitter:image" content="https://motty00.github.io/assets/images/apps/git-dojo/og.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=9a9e9285">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=88aaac27">
 </head>
 <body>
 <header class="site-header">
@@ -31,7 +43,8 @@
   </div>
 </header>
 <main id="top">
-<article class="wrap app-page">
+<article class="wrap app-page" style="--accent: #ee6a24">
+  <div class="app-glow" aria-hidden="true"></div>
   <header class="app-hero">
     <img class="app-icon app-icon-large" src="/assets/images/apps/git-dojo/icon.png" alt="Git道場 のアイコン" width="120" height="120">
     <div class="app-hero-text">
@@ -44,9 +57,9 @@
 
   <section class="screenshots" aria-label="画面">
     <div class="shot-strip">
-      <img src="/assets/images/apps/git-dojo/screenshot-1.webp" alt="Git道場 の画面 1" width="300" height="652" loading="eager">
-      <img src="/assets/images/apps/git-dojo/screenshot-2.webp" alt="Git道場 の画面 2" width="300" height="652" loading="lazy">
-      <img src="/assets/images/apps/git-dojo/screenshot-3.webp" alt="Git道場 の画面 3" width="300" height="652" loading="lazy">
+      <div class="device"><img src="/assets/images/apps/git-dojo/screenshot-1.webp" alt="Git道場 の画面 1" width="300" height="652" loading="eager"></div>
+      <div class="device"><img src="/assets/images/apps/git-dojo/screenshot-2.webp" alt="Git道場 の画面 2" width="300" height="652" loading="lazy"></div>
+      <div class="device"><img src="/assets/images/apps/git-dojo/screenshot-3.webp" alt="Git道場 の画面 3" width="300" height="652" loading="lazy"></div>
     </div>
   </section>
 
@@ -109,10 +122,20 @@
 </article>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <p><a href="/support/">サポート</a> · <a href="/privacy-policies/">プライバシーポリシー一覧</a></p>
-    <p class="fine">Apple、App Store、iPhone は Apple Inc. の商標です。</p>
-    <p class="fine">© 2026 motty</p>
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/#apps">アプリ</a>
+      <a href="/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
   </div>
 </footer>
 </body>

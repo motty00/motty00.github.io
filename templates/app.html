@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import app_store_button, app_card with context %}
 {% block content %}
-<article class="wrap app-page">
+<article class="wrap app-page" style="--accent: {{ app.accent }}">
+  <div class="app-glow" aria-hidden="true"></div>
   <header class="app-hero">
     <img class="app-icon app-icon-large" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ t.icon_alt.format(name=app.short_name) }}" width="120" height="120">
     <div class="app-hero-text">
@@ -15,7 +16,7 @@
   <section class="screenshots" aria-label="{{ t.screenshots_heading }}">
     <div class="shot-strip">
     {% for shot in app.screenshots %}
-      <img src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="{{ t.screenshot_alt.format(name=app.short_name, n=loop.index) }}" width="300" height="{{ app.screenshot_height }}" loading="{{ 'eager' if loop.first else 'lazy' }}">
+      <div class="device"><img src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="{{ t.screenshot_alt.format(name=app.short_name, n=loop.index) }}" width="300" height="{{ app.screenshot_height }}" loading="{{ 'eager' if loop.first else 'lazy' }}"></div>
     {% endfor %}
     </div>
   </section>

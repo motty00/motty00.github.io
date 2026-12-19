@@ -33,5 +33,14 @@
   "hero_eyebrow": "iPhone アプリの個人開発",
   "dock_label": "アプリへ移動",
   "detail_link": "詳しく見る",
-  "app_count": "{n}本のアプリ"
+  "app_count": "{n}本のアプリ",
+  "hero_title_before": "自分で使いたいものを、",
+  "hero_title_accent": "AIと一緒に",
+  "hero_title_after": "形にしています。",
+  "hero_stat_apps": "iPhone アプリ",
+  "hero_stat_unit": "本",
+  "hero_cta": "アプリを見る",
+  "marquee_label": "アプリの画面",
+  "group_number_prefix": "",
+  "footer_tagline": "自分で使いたいものを、AIと一緒に。"
 }

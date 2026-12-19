@@ -1,12 +1,22 @@
 {
-  "base_url": "https://motty00.github.io",
-  "brand": "motty",
-  "app_store": {
-    "provider_token": "129190736",
-    "campaign": "web_site",
-    "url_format": "https://apps.apple.com/app/apple-store/id{app_id}?pt={provider_token}&ct={campaign}&mt=8"
-  },
-  "contact_email": "masaki.t.0226@gmail.com",
-  "groups": ["learning", "life"],
-  "passthrough_files": ["app-ads.txt"]
+ "base_url": "https://motty00.github.io",
+ "brand": "motty",
+ "app_store": {
+  "provider_token": "129190736",
+  "campaign": "web_site",
+  "url_format": "https://apps.apple.com/app/apple-store/id{app_id}?pt={provider_token}&ct={campaign}&mt=8"
+ },
+ "contact_email": "masaki.t.0226@gmail.com",
+ "groups": [
+  "learning",
+  "life"
+ ],
+ "passthrough_files": [
+  "app-ads.txt"
+ ],
+ "hero_apps": [
+  "linux-dojo",
+  "query-quest",
+  "marutsuke-diary"
+ ]
 }
