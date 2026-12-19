@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import app_store_button, app_card with context %}
+{% block content %}
+<article class="wrap app-page">
+  <header class="app-hero">
+    <img class="app-icon app-icon-large" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ t.icon_alt.format(name=app.short_name) }}" width="120" height="120">
+    <div class="app-hero-text">
+      <h1>{{ app.name }}</h1>
+      <p class="app-tagline">{{ app.tagline }}</p>
+    </div>
+  </header>
+  <p class="app-description">{{ app.description }}</p>
+  <div class="store-row">{{ app_store_button(app) }}</div>
+
+  <section class="screenshots" aria-label="{{ t.screenshots_heading }}">
+    <div class="shot-strip">
+    {% for shot in app.screenshots %}
+      <img src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="{{ t.screenshot_alt.format(name=app.short_name, n=loop.index) }}" width="300" height="{{ app.screenshot_height }}" loading="{{ 'eager' if loop.first else 'lazy' }}">
+    {% endfor %}
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>{{ t.features_heading }}</h2>
+    <ul>
+    {% for feature in app.features %}
+      <li><h3>{{ feature.title }}</h3><p>{{ feature.text }}</p></li>
+    {% endfor %}
+    </ul>
+  </section>
+
+  <div class="store-row">{{ app_store_button(app) }}</div>
+
+  <section class="app-links">
+    <h2>{{ t.links_heading }}</h2>
+    <ul class="link-list">
+      <li><a href="/support/#{{ app.slug }}">{{ t.support_link }}</a></li>
+      <li><a href="{{ app.privacy_policy_url }}">{{ t.privacy_policy_link }}</a></li>
+    </ul>
+  </section>
+
+  <section class="other-apps">
+    <h2>{{ t.other_apps_heading }}</h2>
+    <div class="app-list">
+    {% for other in others %}{{ app_card(other) }}
+    {% endfor %}
+    </div>
+  </section>
+</article>
+{% endblock %}

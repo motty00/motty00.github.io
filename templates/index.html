@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import app_store_button with context %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ t.hero_eyebrow }}</p>
+    <h1>{{ t.intro_heading }}</h1>
+    <p class="hero-lead">{{ t.intro_body }}</p>
+    <nav class="dock" aria-label="{{ t.dock_label }}">
+    {% for app in apps %}
+      <a href="#{{ app.slug }}" style="--accent: {{ app.accent }}">
+        <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="60" height="60">
+        <span>{{ app.short_name }}</span>
+      </a>
+    {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<div id="apps">
+{% for group in groups %}
+  <section class="group wrap">
+    <header class="group-head">
+      <h2>{{ t['group_' ~ group.id] }}</h2>
+      <p>{{ t['group_' ~ group.id ~ '_note'] }}</p>
+    </header>
+    {% for app in group.apps %}
+    <article class="showcase" id="{{ app.slug }}" style="--accent: {{ app.accent }}">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ t.icon_alt.format(name=app.short_name) }}" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/apps/{{ app.slug }}/">{{ app.short_name }}</a></h3>
+            <p class="showcase-tagline">{{ app.tagline }}</p>
+          </div>
+        </div>
+        <p class="showcase-description">{{ app.description }}</p>
+        <ul class="showcase-features">
+        {% for feature in app.features %}
+          <li>{{ feature.title }}</li>
+        {% endfor %}
+        </ul>
+        <div class="showcase-actions">
+          {{ app_store_button(app, 'small') }}
+          <a class="detail-link" href="/apps/{{ app.slug }}/">{{ t.detail_link }}<span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/apps/{{ app.slug }}/" tabindex="-1" aria-hidden="true">
+      {% for shot in app.screenshots[:3] %}
+        <img class="phone phone-{{ loop.index }}" src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="" width="300" height="{{ app.screenshot_height }}" loading="lazy">
+      {% endfor %}
+      </a>
+    </article>
+    {% endfor %}
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

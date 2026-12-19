@@ -1,0 +1,23 @@
+{% macro app_store_button(app, size='large') -%}
+<a class="store-link store-{{ size }}" href="{{ app.store_url }}">
+{%- if badges %}
+  <picture>
+    <source srcset="/assets/images/badges/{{ badges.white }}" media="(prefers-color-scheme: dark)">
+    <img src="/assets/images/badges/{{ badges.black }}" alt="{{ t.app_store_badge_alt }}" height="{{ 48 if size == 'large' else 40 }}">
+  </picture>
+{%- else %}
+  <span class="store-fallback">{{ t.app_store_button }}</span>
+{%- endif %}
+</a>
+{%- endmacro %}
+
+{% macro app_card(app) -%}
+<a class="app-card" href="/apps/{{ app.slug }}/">
+  <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">{{ app.short_name }}</span>
+    <span class="app-card-tagline">{{ app.tagline }}</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+{%- endmacro %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ t.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="{{ og_type | default('website') }}">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="{{ twitter_card | default('summary') }}">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_description }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<link rel="stylesheet" href="/assets/css/style.css?v={{ css_version }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-name">{{ site.brand }}</span><span class="brand-tag">{{ t.brand_tagline }}</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/#apps">{{ t.nav_apps }}</a>
+      <a href="/support/">{{ t.nav_support }}</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="/support/">{{ t.nav_support }}</a> · <a href="/privacy-policies/">{{ t.footer_privacy }}</a></p>
+    <p class="fine">{{ t.footer_note }}</p>
+    <p class="fine">© {{ year }} {{ site.brand }}</p>
+  </div>
+</footer>
+</body>
+</html>

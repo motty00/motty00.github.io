@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap support-page">
+  <h1>{{ t.support_title }}</h1>
+  <p>{{ t.support_intro }}</p>
+  <nav class="jump" aria-label="{{ t.support_jump }}">
+    {% for app in apps %}<a href="#{{ app.slug }}"><img src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="28" height="28" loading="lazy">{{ app.short_name }}</a>{% endfor %}
+  </nav>
+  {% for app in apps %}
+  <section class="faq" id="{{ app.slug }}">
+    <h2><img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/apps/{{ app.slug }}/">{{ app.short_name }}</a></h2>
+    {% for item in app.faq %}
+    <details>
+      <summary>{{ item.q }}</summary>
+      <div class="answer">{{ item.a_html | safe }}</div>
+    </details>
+    {% endfor %}
+    <p class="faq-links"><a href="{{ app.privacy_policy_url }}">{{ t.privacy_policy_link }}</a> · <a href="#top">{{ t.back_to_top }}</a></p>
+  </section>
+  {% endfor %}
+  {% if site.contact_email %}
+  <section class="contact" id="contact">
+    <h2>{{ t.contact_heading }}</h2>
+    <p>{{ t.contact_body }}</p>
+    <p class="contact-mail"><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
