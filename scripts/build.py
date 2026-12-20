@@ -297,7 +297,15 @@ def main() -> None:
     common = {"site": site, "t": t, "badges": badges, "css_version": css_version,
               "year": datetime.date.today().year}
 
+    def versioned(url: str) -> str:
+        """画像の URL に中身から作った版番号を付ける(X などが古い画像を使い続けないように)"""
+        local = OUT / url.removeprefix(base_url + "/")
+        digest = hashlib.sha256(local.read_bytes()).hexdigest()[:8]
+        return f"{url}?v={digest}"
+
     def render(template: str, out_path: Path, **context) -> None:
+        if "og_image" in context:
+            context["og_image"] = versioned(context["og_image"])
         html = open_external_links_in_new_tab(env.get_template(template).render(**common, **context), base_url)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(html, encoding="utf-8")
