@@ -14,6 +14,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -173,6 +174,26 @@ def app_structured_data(app: dict, base_url: str, person: dict) -> dict:
     }
 
 
+def open_external_links_in_new_tab(html: str, base_url: str) -> str:
+    """ほかのサイト(App Store・X など)へのリンクは新しいタブで開く。サイト内とプライバシーポリシーはそのまま"""
+    def fix(match: re.Match) -> str:
+        tag = match.group(0)
+        href = re.search(r'href="([^"]*)"', tag).group(1)
+        if not href.startswith(("http://", "https://")) or href.startswith(base_url) or "target=" in tag:
+            return tag
+        rel = re.search(r'rel="([^"]*)"', tag)
+        if rel:
+            words = rel.group(1).split()
+            for word in ("noopener", "noreferrer"):
+                if word not in words:
+                    words.append(word)
+            tag = tag.replace(rel.group(0), f'rel="{" ".join(words)}"')
+        else:
+            tag = tag[:-1] + ' rel="noopener noreferrer">'
+        return tag[:-1] + ' target="_blank">'
+    return re.sub(r"<a\b[^>]*>", fix, html)
+
+
 def make_thumbnails(apps: list[dict]) -> None:
     """トップの流れる帯に使う小さなスクショ(幅240px)。元の画像から docs/ にだけ作る"""
     for app in apps:
@@ -219,7 +240,7 @@ def main() -> None:
               "year": datetime.date.today().year}
 
     def render(template: str, out_path: Path, **context) -> None:
-        html = env.get_template(template).render(**common, **context)
+        html = open_external_links_in_new_tab(env.get_template(template).render(**common, **context), base_url)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(html, encoding="utf-8")
 

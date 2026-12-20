@@ -84,6 +84,8 @@ python3 -m http.server 8765 -d docs          # → http://localhost:8765/
 - サイトのアイコン(`favicon.svg`・`favicon-32.png`・`apple-touch-icon.png`):`scripts/build.py` の `FAVICON_SVG` と同じ形。文字は使わない
 - 各アプリのページの Smart App Banner(iPhone の Safari で上に出る「入手」バナー)と、検索エンジン向けのアプリ情報(JSON-LD)
 - `404.html`(見つからない URL で GitHub Pages が出すページ)
+- ほかのサイト(App Store・X など)へのリンクには、ビルドが `target="_blank" rel="noopener noreferrer"` を付ける(新しいタブで開く)。
+  テンプレートや FAQ には書かなくてよい。サイト内とプライバシーポリシーは同じタブで開く
 
 ## App Store へのリンク
 
