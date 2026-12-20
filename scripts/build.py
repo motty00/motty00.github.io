@@ -148,7 +148,15 @@ def make_favicons(out_dir: Path) -> None:
     rounded.resize((32, 32), Image.LANCZOS).save(out_dir / "favicon-32.png", optimize=True)
 
 
-def app_structured_data(app: dict, base_url: str, brand: str) -> dict:
+def person_data(site: dict, base_url: str) -> dict:
+    """作者(motty)の情報。SNS のアカウントは sameAs に入れる"""
+    person = {"@type": "Person", "name": site["brand"], "url": f"{base_url}/"}
+    if site.get("social"):
+        person["sameAs"] = [account["url"] for account in site["social"]]
+    return person
+
+
+def app_structured_data(app: dict, base_url: str, person: dict) -> dict:
     """検索エンジン向けのアプリ情報(schema.org)"""
     return {
         "@context": "https://schema.org",
@@ -161,7 +169,7 @@ def app_structured_data(app: dict, base_url: str, brand: str) -> dict:
         "image": f"{base_url}/assets/images/apps/{app['slug']}/og.png",
         "downloadUrl": app["store_url"],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
-        "author": {"@type": "Person", "name": brand, "url": f"{base_url}/"},
+        "author": person,
     }
 
 
@@ -180,6 +188,7 @@ def make_thumbnails(apps: list[dict]) -> None:
 
 def main() -> None:
     site = load_json(ROOT / "data" / "site.json")
+    site.setdefault("social", [])
     t = load_json(ROOT / "i18n" / f"{LANG}.json")
     apps = prepare_apps(site)
     badges = find_badges()
@@ -221,7 +230,7 @@ def main() -> None:
            twitter_card="summary_large_image", groups=groups, apps=apps,
            structured_data={"@context": "https://schema.org", "@type": "WebSite", "name": t["site_title"],
                             "url": f"{base_url}/", "description": t["site_description"],
-                            "author": {"@type": "Person", "name": site["brand"], "url": f"{base_url}/"}},
+                            "author": person_data(site, base_url)},
            hero_apps=[next(a for a in apps if a["slug"] == s) for s in site.get("hero_apps", [])[:3]])
 
     for app in apps:
@@ -232,7 +241,7 @@ def main() -> None:
                canonical_url=f"{base_url}/apps/{app['slug']}/",
                og_image=f"{base_url}/assets/images/apps/{app['slug']}/og.png",
                og_type="article", app=app, others=others[:4],
-               structured_data=app_structured_data(app, base_url, site["brand"]))
+               structured_data=app_structured_data(app, base_url, person_data(site, base_url)))
 
     render("support.html", OUT / "support" / "index.html",
            page_title=f"{t['support_title']} | {site['brand']}", page_description=t["support_description"],

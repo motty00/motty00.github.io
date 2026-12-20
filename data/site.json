@@ -18,5 +18,12 @@
   "linux-dojo",
   "query-quest",
   "marutsuke-diary"
+ ],
+ "social": [
+  {
+   "name": "X",
+   "handle": "@motty115304",
+   "url": "https://x.com/motty115304"
+  }
  ]
 }

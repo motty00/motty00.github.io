@@ -47,5 +47,8 @@
   "marquee_play": "画面の動きを再開する",
   "not_found_title": "ページが見つかりません",
   "not_found_body": "URL が変わったか、まちがっている可能性があります。トップページからアプリを探してください。",
-  "not_found_home": "トップページへ"
+  "not_found_home": "トップページへ",
+  "about_heading": "motty について",
+  "about_body": "iPhone アプリを個人で開発しています。新しいアプリやアップデートのお知らせは X でお届けします。感想やご要望もお気軽にどうぞ。",
+  "follow_x": "X でフォロー"
 }
