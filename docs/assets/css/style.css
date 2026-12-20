@@ -126,6 +126,9 @@ h1, h2, h3 { line-height: 1.35; }
   .device-hero-3 { transform: translateX(5%) rotate(8deg); animation-name: float3w; }
 }
 
+.hero-random { display: none; }
+.js .hero-random { display: block; }
+
 /* 流れる画面の帯 */
 .marquee { overflow: hidden; padding: 28px 0 8px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

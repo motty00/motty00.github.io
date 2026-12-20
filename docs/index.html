@@ -45,7 +45,7 @@
 <link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "author": {"@type": "Person", "name": "motty", "sameAs": ["https://x.com/motty115304"], "url": "https://motty00.github.io/"}, "description": "\u300c\u81ea\u5206\u3067\u4f7f\u3044\u305f\u3044\u3082\u306e\u300d\u3092AI\u3068\u4e00\u7dd2\u306b\u5f62\u306b\u3057\u3066\u3044\u308b\u500b\u4eba\u958b\u767a\u8005 motty \u306eiOS\u30a2\u30d7\u30ea\u4e00\u89a7\u3002Linux\u30fbGit\u30fbDocker\u30fbSQL\u30fb\u30b3\u30fc\u30c9\u30ec\u30d3\u30e5\u30fc\u3092\u56f3\u3067\u5b66\u3076\u30a2\u30d7\u30ea\u3068\u3001\u6bce\u65e5\u306e\u8a18\u9332\u30a2\u30d7\u30ea\u3002", "name": "motty \u2014 \u500b\u4eba\u958b\u767a\u306eiOS\u30a2\u30d7\u30ea", "url": "https://motty00.github.io/"}</script>
-<link rel="stylesheet" href="/assets/css/style.css?v=f8dbcbf1">
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
 </head>
 <body>
 <header class="site-header">
@@ -96,17 +96,29 @@
         </a>
       </nav>
     </div>
-    <div class="hero-devices" aria-hidden="true">
-      <div class="device device-hero device-hero-1" style="--accent: #2f8a4e">
-        <img src="/assets/images/apps/linux-dojo/screenshot-1.webp" alt="" width="300" height="652">
-      </div>
-      <div class="device device-hero device-hero-2" style="--accent: #6b3aa0">
-        <img src="/assets/images/apps/query-quest/screenshot-1.webp" alt="" width="300" height="652">
-      </div>
-      <div class="device device-hero device-hero-3" style="--accent: #b4481d">
-        <img src="/assets/images/apps/ikitaicho/screenshot-1.webp" alt="" width="300" height="652">
-      </div>
+    <div class="hero-devices" aria-hidden="true" data-hero-pool='[{"height": 652, "src": "/assets/images/apps/linux-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/git-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/docker-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/code-review-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/query-quest/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/marutsuke-diary/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/buddy-diet/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/ikitaicho/screenshot-1.webp"}]'>
+      <div class="device device-hero device-hero-1 hero-random"><img alt="" width="300" height="652"></div>
+      <div class="device device-hero device-hero-2 hero-random"><img alt="" width="300" height="652"></div>
+      <div class="device device-hero device-hero-3 hero-random"><img alt="" width="300" height="652"></div>
+      <noscript>
+        <div class="device device-hero device-hero-1"><img src="/assets/images/apps/linux-dojo/screenshot-1.webp" alt="" width="300" height="652"></div>
+        <div class="device device-hero device-hero-2"><img src="/assets/images/apps/query-quest/screenshot-1.webp" alt="" width="300" height="652"></div>
+        <div class="device device-hero device-hero-3"><img src="/assets/images/apps/ikitaicho/screenshot-1.webp" alt="" width="300" height="652"></div>
+      </noscript>
     </div>
+    <script>
+      (function () {
+        var box = document.currentScript.previousElementSibling;
+        var pool = JSON.parse(box.getAttribute("data-hero-pool"));
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        box.querySelectorAll(".hero-random img").forEach(function (img, k) {
+          img.height = pool[k].height;
+          img.src = pool[k].src;
+        });
+      })();
+    </script>
   </div>
 </section>
 

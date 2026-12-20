@@ -75,7 +75,8 @@ python3 -m http.server 8765 -d docs          # → http://localhost:8765/
 
 ## トップページの見た目
 
-- 冒頭に重ねて見せる3本は `data/site.json` の `hero_apps`(slug を3つ)で選ぶ
+- 冒頭のスマホ3台は、ページを開くたびに全アプリからランダムに選ぶ(各アプリの1枚目のスクショ)。
+  `data/site.json` の `hero_apps`(slug を3つ)は、JS が使えないときの表示と、リンクのカード画像に使う
 - リンクのカード画像(`docs/assets/images/site/og.png`、1200×630、トップとサポートで使う)はビルドで作る。
   暗い背景に光のグラデーション、左にロゴとアプリのアイコン、右に `hero_apps` の画面3台。文字は入れない。
   アイコンは4列で最大12本。13本以上になったら `data/site.json` に `"card_apps": ["slug", ...]` を足して載せる12本を選ぶ

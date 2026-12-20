@@ -23,13 +23,30 @@
       {% endfor %}
       </nav>
     </div>
-    <div class="hero-devices" aria-hidden="true">
+    {# 開くたびに全アプリから3本をランダムに選ぶ。JS が無いときは site.json の hero_apps を出す #}
+    <div class="hero-devices" aria-hidden="true" data-hero-pool='{{ apps | map(attribute="hero_shot") | list | tojson }}'>
     {% for app in hero_apps %}
-      <div class="device device-hero device-hero-{{ loop.index }}" style="--accent: {{ app.accent }}">
-        <img src="/assets/images/apps/{{ app.slug }}/{{ app.screenshots[0] }}" alt="" width="300" height="{{ app.screenshot_height }}">
-      </div>
+      <div class="device device-hero device-hero-{{ loop.index }} hero-random"><img alt="" width="300" height="{{ app.screenshot_height }}"></div>
     {% endfor %}
+      <noscript>
+      {% for app in hero_apps %}
+        <div class="device device-hero device-hero-{{ loop.index }}"><img src="/assets/images/apps/{{ app.slug }}/{{ app.screenshots[0] }}" alt="" width="300" height="{{ app.screenshot_height }}"></div>
+      {% endfor %}
+      </noscript>
     </div>
+    <script>
+      (function () {
+        var box = document.currentScript.previousElementSibling;
+        var pool = JSON.parse(box.getAttribute("data-hero-pool"));
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        box.querySelectorAll(".hero-random img").forEach(function (img, k) {
+          img.height = pool[k].height;
+          img.src = pool[k].src;
+        });
+      })();
+    </script>
   </div>
 </section>
 

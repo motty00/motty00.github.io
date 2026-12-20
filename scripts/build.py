@@ -63,6 +63,8 @@ def prepare_apps(site: dict) -> list[dict]:
             app["screenshot_height"] = round(first.height * SCREENSHOT_DISPLAY_WIDTH / first.width)
         app.setdefault("accent", "#1d63ed")
         app.setdefault("price_label", "無料")  # アイコンの色。トップの紹介ブロックの色に使う
+        app["hero_shot"] = {"src": f"/assets/images/apps/{app['slug']}/{app['screenshots'][0]}",
+                            "height": app["screenshot_height"]}
         app["store_url"] = store["url_format"].format(
             app_id=app["app_store_id"], provider_token=store["provider_token"], campaign=store["campaign"])
     return apps
