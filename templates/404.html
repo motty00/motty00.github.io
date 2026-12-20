@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block head %}
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+<section class="not-found wrap">
+  <p class="not-found-code gradient-text">404</p>
+  <h1>{{ t.not_found_title }}</h1>
+  <p>{{ t.not_found_body }}</p>
+  <a class="hero-cta" href="/">{{ t.not_found_home }}<span aria-hidden="true">→</span></a>
+  <div class="dock not-found-dock">
+  {% for app in apps %}
+    <a href="/apps/{{ app.slug }}/" style="--accent: {{ app.accent }}" title="{{ app.short_name }}"><img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ app.short_name }}" width="52" height="52"></a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

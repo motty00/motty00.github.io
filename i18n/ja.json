@@ -42,5 +42,10 @@
   "hero_cta": "アプリを見る",
   "marquee_label": "アプリの画面",
   "group_number_prefix": "",
-  "footer_tagline": "自分で使いたいものを、AIと一緒に。"
+  "footer_tagline": "自分で使いたいものを、AIと一緒に。",
+  "marquee_pause": "画面の動きを止める",
+  "marquee_play": "画面の動きを再開する",
+  "not_found_title": "ページが見つかりません",
+  "not_found_body": "URL が変わったか、まちがっている可能性があります。トップページからアプリを探してください。",
+  "not_found_home": "トップページへ"
 }

@@ -29,8 +29,22 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=88aaac27">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6815030363">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "EducationalApplication", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u30b3\u30de\u30f3\u30c9\u3092\u6253\u3064\u3068\u3001\u30d5\u30a1\u30a4\u30eb\u3084\u30c7\u30fc\u30bf\u306e\u6d41\u308c\u304c\u56f3\u306b\u306a\u3063\u3066\u52d5\u304f\u3002\u306f\u3058\u3081\u3066\u306eLinux\u30fb\u30bf\u30fc\u30df\u30ca\u30eb\u3092\u3001\u76ee\u3067\u898b\u3066\u899a\u3048\u308b\u5165\u9580\u30a2\u30d7\u30ea\u3067\u3059\u3002L1\u301cL5\u306e\u30ec\u30c3\u30b9\u30f3\u306f\u7121\u6599\u3067\u3001\u767b\u9332\u3082\u672c\u7269\u306e\u30b5\u30fc\u30d0\u30fc\u3082\u3044\u308a\u307e\u305b\u3093\u3002", "downloadUrl": "https://apps.apple.com/app/apple-store/id6815030363?pt=129190736\u0026ct=web_site\u0026mt=8", "image": "https://motty00.github.io/assets/images/apps/linux-dojo/og.png", "name": "Linux\u9053\u5834 \u2212 \u30b3\u30de\u30f3\u30c9\u3092\u76ee\u3067\u898b\u3066\u899a\u3048\u308b", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "operatingSystem": "iOS", "url": "https://motty00.github.io/apps/linux-dojo/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=9cf80976">
 </head>
 <body>
 <header class="site-header">
@@ -50,6 +64,7 @@
     <div class="app-hero-text">
       <h1>Linux道場 − コマンドを目で見て覚える</h1>
       <p class="app-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</p>
+      <p class="price-label">無料・App内課金あり</p>
     </div>
   </header>
   <p class="app-description">コマンドを打つと、ファイルやデータの流れが図になって動く。はじめてのLinux・ターミナルを、目で見て覚える入門アプリです。L1〜L5のレッスンは無料で、登録も本物のサーバーもいりません。</p>

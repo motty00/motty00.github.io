@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ページが見つかりません | motty</title>
+<meta name="description" content="「自分で使いたいもの」をAIと一緒に形にしている個人開発者 motty のiOSアプリ一覧。Linux・Git・Docker・SQL・コードレビューを図で学ぶアプリと、毎日の記録アプリ。">
+<link rel="canonical" href="https://motty00.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="ページが見つかりません | motty">
+<meta property="og:description" content="「自分で使いたいもの」をAIと一緒に形にしている個人開発者 motty のiOSアプリ一覧。Linux・Git・Docker・SQL・コードレビューを図で学ぶアプリと、毎日の記録アプリ。">
+<meta property="og:url" content="https://motty00.github.io/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/site/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ページが見つかりません | motty">
+<meta name="twitter:description" content="「自分で使いたいもの」をAIと一緒に形にしている個人開発者 motty のiOSアプリ一覧。Linux・Git・Docker・SQL・コードレビューを図で学ぶアプリと、毎日の記録アプリ。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/site/og.png">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/style.css?v=9cf80976">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/#apps">アプリ</a>
+      <a href="/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="not-found wrap">
+  <p class="not-found-code gradient-text">404</p>
+  <h1>ページが見つかりません</h1>
+  <p>URL が変わったか、まちがっている可能性があります。トップページからアプリを探してください。</p>
+  <a class="hero-cta" href="/">トップページへ<span aria-hidden="true">→</span></a>
+  <div class="dock not-found-dock">
+    <a href="/apps/linux-dojo/" style="--accent: #2f8a4e" title="Linux道場"><img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="Linux道場" width="52" height="52"></a>
+    <a href="/apps/git-dojo/" style="--accent: #ee6a24" title="Git道場"><img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="Git道場" width="52" height="52"></a>
+    <a href="/apps/docker-dojo/" style="--accent: #2370d9" title="Docker道場"><img class="app-icon" src="/assets/images/apps/docker-dojo/icon.png" alt="Docker道場" width="52" height="52"></a>
+    <a href="/apps/code-review-dojo/" style="--accent: #3340b8" title="コードレビュー道場"><img class="app-icon" src="/assets/images/apps/code-review-dojo/icon.png" alt="コードレビュー道場" width="52" height="52"></a>
+    <a href="/apps/query-quest/" style="--accent: #6b3aa0" title="クエリクエスト"><img class="app-icon" src="/assets/images/apps/query-quest/icon.png" alt="クエリクエスト" width="52" height="52"></a>
+    <a href="/apps/marutsuke-diary/" style="--accent: #dd4e52" title="まるつけ日記"><img class="app-icon" src="/assets/images/apps/marutsuke-diary/icon.png" alt="まるつけ日記" width="52" height="52"></a>
+    <a href="/apps/buddy-diet/" style="--accent: #f27a4f" title="バディダイエット"><img class="app-icon" src="/assets/images/apps/buddy-diet/icon.png" alt="バディダイエット" width="52" height="52"></a>
+    <a href="/apps/ikitaicho/" style="--accent: #b4481d" title="いきたい帖"><img class="app-icon" src="/assets/images/apps/ikitaicho/icon.png" alt="いきたい帖" width="52" height="52"></a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/#apps">アプリ</a>
+      <a href="/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

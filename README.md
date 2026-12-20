@@ -55,6 +55,8 @@ python3 -m http.server 8765 -d docs          # → http://localhost:8765/
      "group": "learning",
      "app_store_id": "1234567890",
      "accent": "#2370d9",
+     "price_label": "無料・App内課金あり",
+     "category": "EducationalApplication",
      "name": "App Store に出ている正式な名前",
      "short_name": "一覧で使う短い名前",
      "tagline": "ひとこと(一覧とアプリのページの見出しの下)",
@@ -66,7 +68,9 @@ python3 -m http.server 8765 -d docs          # → http://localhost:8765/
      "faq": [{"q": "質問", "a_html": "<p>答え</p>"}]
    }
    ```
-   `group` は `learning`(学習)か `life`(暮らし)。`accent` はアイコンの代表色(トップの紹介ブロックの色になる)。足りない項目や画像があると、ビルドがエラーで止まる。
+   `group` は `learning`(学習)か `life`(暮らし)。`accent` はアイコンの代表色(トップの紹介ブロックの色になる)。
+   `price_label` は名前の下に出す価格の表示、`category` は検索エンジン向けの分類
+   (schema.org の EducationalApplication・GameApplication・LifestyleApplication・HealthApplication など)。足りない項目や画像があると、ビルドがエラーで止まる。
 3. `python3 scripts/build.py` を実行し、プレビューで確かめてから `docs/` ごとコミットする。
 
 ## トップページの見た目
@@ -74,6 +78,12 @@ python3 -m http.server 8765 -d docs          # → http://localhost:8765/
 - 冒頭に重ねて見せる3本は `data/site.json` の `hero_apps`(slug を3つ)で選ぶ
 - 流れる画面の帯の小さな画像(`thumb-N.webp`)は、ビルドのときに docs/ にだけ作られる
 - 端末で「視差効果を減らす」がオンのときは、動きを止める
+
+## ビルドで自動的に作られるもの
+
+- サイトのアイコン(`favicon.svg`・`favicon-32.png`・`apple-touch-icon.png`):`scripts/build.py` の `FAVICON_SVG` と同じ形。文字は使わない
+- 各アプリのページの Smart App Banner(iPhone の Safari で上に出る「入手」バナー)と、検索エンジン向けのアプリ情報(JSON-LD)
+- `404.html`(見つからない URL で GitHub Pages が出すページ)
 
 ## App Store へのリンク
 

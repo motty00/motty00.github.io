@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% from "_macros.html" import app_store_button, app_card with context %}
+{% block head %}
+<meta name="apple-itunes-app" content="app-id={{ app.app_store_id }}">
+<script type="application/ld+json">{{ structured_data | tojson }}</script>
+{% endblock %}
 {% block content %}
 <article class="wrap app-page" style="--accent: {{ app.accent }}">
   <div class="app-glow" aria-hidden="true"></div>
@@ -8,6 +12,7 @@
     <div class="app-hero-text">
       <h1>{{ app.name }}</h1>
       <p class="app-tagline">{{ app.tagline }}</p>
+      <p class="price-label">{{ app.price_label }}</p>
     </div>
   </header>
   <p class="app-description">{{ app.description }}</p>

@@ -29,8 +29,21 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=88aaac27">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u300c\u81ea\u5206\u3067\u4f7f\u3044\u305f\u3044\u3082\u306e\u300d\u3092AI\u3068\u4e00\u7dd2\u306b\u5f62\u306b\u3057\u3066\u3044\u308b\u500b\u4eba\u958b\u767a\u8005 motty \u306eiOS\u30a2\u30d7\u30ea\u4e00\u89a7\u3002Linux\u30fbGit\u30fbDocker\u30fbSQL\u30fb\u30b3\u30fc\u30c9\u30ec\u30d3\u30e5\u30fc\u3092\u56f3\u3067\u5b66\u3076\u30a2\u30d7\u30ea\u3068\u3001\u6bce\u65e5\u306e\u8a18\u9332\u30a2\u30d7\u30ea\u3002", "name": "motty \u2014 \u500b\u4eba\u958b\u767a\u306eiOS\u30a2\u30d7\u30ea", "url": "https://motty00.github.io/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=9cf80976">
 </head>
 <body>
 <header class="site-header">
@@ -95,6 +108,8 @@
   </div>
 </section>
 
+<div class="marquee-wrap">
+  <button class="marquee-toggle" type="button" data-marquee-toggle aria-pressed="false" aria-label="画面の動きを止める" data-label-pause="画面の動きを止める" data-label-play="画面の動きを再開する"><span class="icon-pause" aria-hidden="true"></span><span class="icon-play" aria-hidden="true"></span></button>
 <section class="marquee" aria-label="アプリの画面">
   <div class="marquee-track">
     <a class="device device-mini" href="/apps/linux-dojo/"  style="--accent: #2f8a4e">
@@ -243,6 +258,7 @@
     </a>
   </div>
 </section>
+</div>
 
 <div id="apps">
   <section class="group wrap">
@@ -260,6 +276,7 @@
           <div>
             <h3><a href="/apps/linux-dojo/">Linux道場</a></h3>
             <p class="showcase-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">コマンドを打つと、ファイルやデータの流れが図になって動く。はじめてのLinux・ターミナルを、目で見て覚える入門アプリです。L1〜L5のレッスンは無料で、登録も本物のサーバーもいりません。</p>
@@ -286,6 +303,7 @@
           <div>
             <h3><a href="/apps/git-dojo/">Git道場</a></h3>
             <p class="showcase-tagline">コミットとブランチの図が動く、Gitの入門</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">コマンドを打つと、コミットとブランチの図がその場で動く。はじめてのGitを、手を動かして覚える初心者向けアプリです。レベル1〜4の30レッスンは無料で、PCに何も入れずに始められます。</p>
@@ -312,6 +330,7 @@
           <div>
             <h3><a href="/apps/docker-dojo/">Docker道場</a></h3>
             <p class="showcase-tagline">コンテナとイメージが図で動く、Dockerの入門</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">コマンドを打つと、コンテナやイメージが図になって動く。はじめてのDockerを、手を動かして覚える初心者向けアプリです。レベル1〜4の28レッスンは無料で、PCに何も入れずに始められます。</p>
@@ -338,6 +357,7 @@
           <div>
             <h3><a href="/apps/code-review-dojo/">コードレビュー道場</a></h3>
             <p class="showcase-tagline">PRの差分を読んで、問題を見抜く練習</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">実務に近いPRの差分を読んで、バグやセキュリティの問題を見抜く練習アプリ。レビューする側に回り始めた、1〜2年目のエンジニア向けです。初級・中級の44問は無料です。</p>
@@ -364,6 +384,7 @@
           <div>
             <h3><a href="/apps/query-quest/">クエリクエスト</a></h3>
             <p class="showcase-tagline">カードを並べてSQLを組む、パズルRPG</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">キーボードを使わずに、SQLが身につくパズルRPG。カードを並べてクエリを組み、詠唱してモンスターを倒します。冒険の全24ステージは無料で、アカウント登録なしで遊べます。</p>
@@ -399,6 +420,7 @@
           <div>
             <h3><a href="/apps/marutsuke-diary/">まるつけ日記</a></h3>
             <p class="showcase-tagline">今日の自分を点数で記録する、10秒日記</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">1日10秒で、今日の自分に0〜100点の点数をつける日記アプリです。入力は点数だけなので、日記が苦手でも毎日の習慣になります。</p>
@@ -425,6 +447,7 @@
           <div>
             <h3><a href="/apps/buddy-diet/">バディダイエット</a></h3>
             <p class="showcase-tagline">相棒と歩数で勝負する、ウォーキングと体重の記録</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">相棒(バディ)と毎日の歩数で勝負しながら続ける、ウォーキングと体重の記録アプリです。ひとりで続けるのがむずかしい人のために作りました。</p>
@@ -451,6 +474,7 @@
           <div>
             <h3><a href="/apps/ikitaicho/">いきたい帖</a></h3>
             <p class="showcase-tagline">行きたい店を集めて、行ったら記録する</p>
+            <p class="price-label">無料・App内課金あり</p>
           </div>
         </div>
         <p class="showcase-description">SNS や地図で見つけた行きたい店を、共有ボタンひとつで保存。行ったら10秒で記録して、自分だけの「好きな店ランキング」を育てていくアプリです。アカウント登録はいりません。</p>

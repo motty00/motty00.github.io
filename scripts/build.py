@@ -60,7 +60,8 @@ def prepare_apps(site: dict) -> list[dict]:
                 fail(f"{app['slug']}: 画像 {image_dir / name} がありません(scripts/prepare_images.py で作ります)")
         with Image.open(image_dir / app["screenshots"][0]) as first:
             app["screenshot_height"] = round(first.height * SCREENSHOT_DISPLAY_WIDTH / first.width)
-        app.setdefault("accent", "#1d63ed")  # アイコンの色。トップの紹介ブロックの色に使う
+        app.setdefault("accent", "#1d63ed")
+        app.setdefault("price_label", "無料")  # アイコンの色。トップの紹介ブロックの色に使う
         app["store_url"] = store["url_format"].format(
             app_id=app["app_store_id"], provider_token=store["provider_token"], campaign=store["campaign"])
     return apps
@@ -99,6 +100,71 @@ def make_site_og_image(apps: list[dict], path: Path) -> None:
     canvas.save(path, optimize=True)
 
 
+GRADIENT = [(0x23, 0x70, 0xD9), (0x6B, 0x3A, 0xA0), (0xF2, 0x7A, 0x4F)]  # 青 → 紫 → オレンジ
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2370d9"/><stop offset=".5" stop-color="#6b3aa0"/><stop offset="1" stop-color="#f27a4f"/>
+</linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#g)"/>
+<path d="M15 46V29a8.5 8.5 0 0 1 17 0v17M32 29a8.5 8.5 0 0 1 17 0v17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+"""
+
+
+def gradient_color(t: float) -> tuple[int, int, int]:
+    if t <= 0.5:
+        a, b, u = GRADIENT[0], GRADIENT[1], t / 0.5
+    else:
+        a, b, u = GRADIENT[1], GRADIENT[2], (t - 0.5) / 0.5
+    return tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3))
+
+
+def make_favicons(out_dir: Path) -> None:
+    """サイトのアイコン(タブ・ホーム画面)。favicon.svg と同じ形を PNG でも作る。文字は使わない"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+    scale = 8  # 64 → 512px
+    size = 64 * scale
+    image = Image.new("RGB", (size, size))
+    pixels = image.load()
+    for y in range(size):
+        for x in range(size):
+            pixels[x, y] = gradient_color((x + y) / (2 * (size - 1)))
+    draw = ImageDraw.Draw(image)
+    width, radius, top, bottom = 7 * scale, 8.5 * scale, 29 * scale, 46 * scale
+    white = (255, 255, 255)
+    for center_x in (23.5 * scale, 40.5 * scale):  # 2つのアーチ(m の上側)
+        outer = radius + width / 2
+        draw.arc((center_x - outer, top - outer, center_x + outer, top + outer), 180, 360, fill=white, width=int(width))
+    for stem_x in (15 * scale, 32 * scale, 49 * scale):  # 3本の縦線
+        draw.rectangle((stem_x - width / 2, top, stem_x + width / 2, bottom), fill=white)
+        draw.ellipse((stem_x - width / 2, bottom - width / 2, stem_x + width / 2, bottom + width / 2), fill=white)
+    # ホーム画面用は角を丸めない(iOS が丸める)
+    image.resize((180, 180), Image.LANCZOS).save(out_dir / "apple-touch-icon.png", optimize=True)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=14 * scale, fill=255)
+    rounded = image.convert("RGBA")
+    rounded.putalpha(mask)
+    rounded.resize((32, 32), Image.LANCZOS).save(out_dir / "favicon-32.png", optimize=True)
+
+
+def app_structured_data(app: dict, base_url: str, brand: str) -> dict:
+    """検索エンジン向けのアプリ情報(schema.org)"""
+    return {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": app["name"],
+        "description": app["description"],
+        "operatingSystem": "iOS",
+        "applicationCategory": app.get("category", "MobileApplication"),
+        "url": f"{base_url}/apps/{app['slug']}/",
+        "image": f"{base_url}/assets/images/apps/{app['slug']}/og.png",
+        "downloadUrl": app["store_url"],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+        "author": {"@type": "Person", "name": brand, "url": f"{base_url}/"},
+    }
+
+
 def make_thumbnails(apps: list[dict]) -> None:
     """トップの流れる帯に使う小さなスクショ(幅240px)。元の画像から docs/ にだけ作る"""
     for app in apps:
@@ -134,6 +200,7 @@ def main() -> None:
         shutil.copy2(source, OUT / name)
     make_site_og_image(apps, OUT / "assets" / "images" / "site" / "og.png")
     make_thumbnails(apps)
+    make_favicons(OUT / "assets" / "images" / "site")
 
     css_version = hashlib.sha256((ROOT / "assets" / "css" / "style.css").read_bytes()).hexdigest()[:8]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
@@ -152,6 +219,9 @@ def main() -> None:
            page_title=t["site_title"], page_description=t["site_description"],
            canonical_url=f"{base_url}/", og_image=f"{base_url}/assets/images/site/og.png",
            twitter_card="summary_large_image", groups=groups, apps=apps,
+           structured_data={"@context": "https://schema.org", "@type": "WebSite", "name": t["site_title"],
+                            "url": f"{base_url}/", "description": t["site_description"],
+                            "author": {"@type": "Person", "name": site["brand"], "url": f"{base_url}/"}},
            hero_apps=[next(a for a in apps if a["slug"] == s) for s in site.get("hero_apps", [])[:3]])
 
     for app in apps:
@@ -161,12 +231,18 @@ def main() -> None:
                page_title=f"{app['name']} | {site['brand']}", page_description=app["description"],
                canonical_url=f"{base_url}/apps/{app['slug']}/",
                og_image=f"{base_url}/assets/images/apps/{app['slug']}/og.png",
-               og_type="article", app=app, others=others[:4])
+               og_type="article", app=app, others=others[:4],
+               structured_data=app_structured_data(app, base_url, site["brand"]))
 
     render("support.html", OUT / "support" / "index.html",
            page_title=f"{t['support_title']} | {site['brand']}", page_description=t["support_description"],
            canonical_url=f"{base_url}/support/", og_image=f"{base_url}/assets/images/site/og.png",
            twitter_card="summary_large_image", apps=apps)
+
+    # 見つからない URL で出すページ(GitHub Pages が docs/404.html を使う)
+    render("404.html", OUT / "404.html",
+           page_title=f"{t['not_found_title']} | {site['brand']}", page_description=t["site_description"],
+           canonical_url=f"{base_url}/", og_image=f"{base_url}/assets/images/site/og.png", apps=apps)
 
     urls = [f"{base_url}/", f"{base_url}/support/"] + [f"{base_url}/apps/{a['slug']}/" for a in apps]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
