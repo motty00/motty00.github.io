@@ -13,11 +13,15 @@
 <meta property="og:description" content="{{ page_description }}">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:image" content="{{ og_image }}">
+{% if og_image.endswith('/site/og.png') %}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endif %}<meta property="og:image:alt" content="{{ og_image_alt | default(t.og_image_alt) }}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="{{ twitter_card | default('summary') }}">
 <meta name="twitter:title" content="{{ page_title }}">
 <meta name="twitter:description" content="{{ page_description }}">
 <meta name="twitter:image" content="{{ og_image }}">
+<meta name="twitter:image:alt" content="{{ og_image_alt | default(t.og_image_alt) }}">
 <script>
   // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
   document.documentElement.classList.add("js");

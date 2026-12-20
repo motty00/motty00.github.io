@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
@@ -80,25 +80,82 @@ def find_badges() -> dict | None:
     return None
 
 
-def make_site_og_image(apps: list[dict], path: Path) -> None:
-    """トップページのカード画像(1200×630)。アプリのアイコンを並べるだけで、文字は入れない"""
-    width, height, size, gap = 1200, 630, 200, 40
-    canvas = Image.new("RGB", (width, height), (245, 245, 247))
-    icons = apps[:8]
-    columns = 4
-    rows = (len(icons) + columns - 1) // columns
-    top = (height - (rows * size + (rows - 1) * gap)) // 2
-    for index, app in enumerate(icons):
-        row, column = divmod(index, columns)
-        in_row = min(columns, len(icons) - row * columns)
-        left = (width - (in_row * size + (in_row - 1) * gap)) // 2
+CARD_MAX_ICONS = 12  # カード画像に並べるアイコンの上限(4列×3段)
+
+
+def rounded_mask(size: tuple[int, int], radius: int) -> Image.Image:
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), radius=radius, fill=255)
+    return mask
+
+
+def paste_with_shadow(canvas: Image.Image, image: Image.Image, center_x: int, top: int,
+                      angle: float = 0, shadow_alpha: int = 120) -> None:
+    """影を付けて貼る(中心の x と上端の y で位置を決める)"""
+    if angle:
+        image = image.rotate(angle, resample=Image.BICUBIC, expand=True)
+    x = center_x - image.width // 2
+    shadow = Image.new("RGBA", image.size, (0, 0, 0, 255))
+    shadow.putalpha(image.getchannel("A").point(lambda v: shadow_alpha if v else 0))
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    layer.paste(shadow, (x, top + 40), shadow)
+    canvas.alpha_composite(layer.filter(ImageFilter.GaussianBlur(50)))
+    canvas.alpha_composite(image, (x, top))
+
+
+def device_image(screenshot: Path, width: int) -> Image.Image:
+    """スクショを iPhone の枠に入れた画像"""
+    with Image.open(screenshot) as shot:
+        height = round(shot.height * width / shot.width)
+        shot = shot.convert("RGB").resize((width, height), Image.LANCZOS)
+    pad = 14
+    device = Image.new("RGBA", (width + pad * 2, height + pad * 2), (0, 0, 0, 0))
+    ImageDraw.Draw(device).rounded_rectangle((0, 0, device.width - 1, device.height - 1), radius=78,
+                                             fill=(24, 24, 30, 255), outline=(70, 70, 82, 255), width=3)
+    device.paste(shot, (pad, pad), rounded_mask((width, height), 64))
+    return device
+
+
+def make_site_og_image(site: dict, apps: list[dict], mark: Image.Image, path: Path) -> None:
+    """トップとサポートのカード画像(1200×630)。暗い背景に光のグラデーション、
+    左にロゴとアプリのアイコン(最大12本)、右に iPhone の画面3台。文字は入れない。2倍で描いて縮める"""
+    scale = 2
+    canvas = Image.new("RGBA", (1200 * scale, 630 * scale), (12, 12, 17, 255))
+    glow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(glow)
+    for x, y, r, color, alpha in [(420, 380, 520, GRADIENT[0], 150), (1250, 180, 480, (0x8A, 0x4F, 0xD0), 150),
+                                  (2100, 760, 560, GRADIENT[2], 150), (700, 1250, 420, GRADIENT[1], 110)]:
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=color + (alpha,))
+    canvas.alpha_composite(glow.filter(ImageFilter.GaussianBlur(230)))
+
+    # 左上: サイトのマーク
+    mark = mark.convert("RGBA").resize((220, 220), Image.LANCZOS)
+    mark.putalpha(rounded_mask(mark.size, 50))
+    paste_with_shadow(canvas, mark, 170 + 110, 230)
+
+    # 左下: アプリのアイコン。site.json の card_apps で選べる(無ければ一覧の先頭から)
+    by_slug = {a["slug"]: a for a in apps}
+    chosen = [by_slug[s] for s in site.get("card_apps", []) if s in by_slug] or apps
+    size, gap, left, top = 124, 30, 170, 560
+    for index, app in enumerate(chosen[:CARD_MAX_ICONS]):
+        row, column = divmod(index, 4)
         with Image.open(ROOT / "assets" / "images" / "apps" / app["slug"] / "og.png") as icon:
-            icon = icon.convert("RGB").resize((size, size), Image.LANCZOS)
-            mask = Image.new("L", (size, size), 0)
-            ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=int(size * 0.2237), fill=255)
-            canvas.paste(icon, (left + column * (size + gap), top + row * (size + gap)), mask)
+            icon = icon.convert("RGBA").resize((size, size), Image.LANCZOS)
+        icon.putalpha(rounded_mask((size, size), int(size * 0.2237)))
+        paste_with_shadow(canvas, icon, left + column * (size + gap) + size // 2, top + row * (size + gap), shadow_alpha=90)
+
+    # 右: サイトの冒頭と同じ3本の画面を扇形に
+    hero = [by_slug[s] for s in site.get("hero_apps", []) if s in by_slug][:3] or apps[:3]
+    shots = [ROOT / "assets" / "images" / "apps" / a["slug"] / a["screenshots"][0] for a in hero]
+    center = 1640
+    if len(shots) > 1:
+        paste_with_shadow(canvas, device_image(shots[1], 400), center - 330, 300, angle=9, shadow_alpha=160)
+    if len(shots) > 2:
+        paste_with_shadow(canvas, device_image(shots[2], 400), center + 330, 300, angle=-9, shadow_alpha=160)
+    paste_with_shadow(canvas, device_image(shots[0], 420), center, 150, shadow_alpha=180)
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(path, optimize=True)
+    canvas.convert("RGB").resize((1200, 630), Image.LANCZOS).save(path, optimize=True)
 
 
 GRADIENT = [(0x23, 0x70, 0xD9), (0x6B, 0x3A, 0xA0), (0xF2, 0x7A, 0x4F)]  # 青 → 紫 → オレンジ
@@ -120,7 +177,7 @@ def gradient_color(t: float) -> tuple[int, int, int]:
     return tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3))
 
 
-def make_favicons(out_dir: Path) -> None:
+def make_favicons(out_dir: Path) -> Image.Image:
     """サイトのアイコン(タブ・ホーム画面)。favicon.svg と同じ形を PNG でも作る。文字は使わない"""
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
@@ -147,6 +204,7 @@ def make_favicons(out_dir: Path) -> None:
     rounded = image.convert("RGBA")
     rounded.putalpha(mask)
     rounded.resize((32, 32), Image.LANCZOS).save(out_dir / "favicon-32.png", optimize=True)
+    return image
 
 
 def person_data(site: dict, base_url: str) -> dict:
@@ -228,9 +286,9 @@ def main() -> None:
         if not source.exists():
             fail(f"{name} がリポジトリの一番上にありません")
         shutil.copy2(source, OUT / name)
-    make_site_og_image(apps, OUT / "assets" / "images" / "site" / "og.png")
     make_thumbnails(apps)
-    make_favicons(OUT / "assets" / "images" / "site")
+    mark = make_favicons(OUT / "assets" / "images" / "site")
+    make_site_og_image(site, apps, mark, OUT / "assets" / "images" / "site" / "og.png")
 
     css_version = hashlib.sha256((ROOT / "assets" / "css" / "style.css").read_bytes()).hexdigest()[:8]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
@@ -262,6 +320,7 @@ def main() -> None:
                canonical_url=f"{base_url}/apps/{app['slug']}/",
                og_image=f"{base_url}/assets/images/apps/{app['slug']}/og.png",
                og_type="article", app=app, others=others[:4],
+               og_image_alt=t["icon_alt"].format(name=app["short_name"]),
                structured_data=app_structured_data(app, base_url, person_data(site, base_url)))
 
     render("support.html", OUT / "support" / "index.html",
