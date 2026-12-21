@@ -97,8 +97,10 @@ python3 -m http.server 8765 -d docs          # → http://localhost:8765/
 `data/site.json` の `app_store` で1か所にまとめている。どのリンクも次の形になる:
 
 ```
-https://apps.apple.com/app/apple-store/id<アプリID>?pt=129190736&ct=web_site&mt=8
+https://apps.apple.com/jp/app/id<アプリID>?pt=129190736&ct=web_site&mt=8
 ```
+
+**国を `/jp/` で指定すること。** 国を付けないと Apple が見る人の地域(多くは米国)のストアに転送し、日本だけで配信しているアプリ(まるつけ日記・いきたい帖など)は 404 になる(2026-12-21 に直した)。
 
 `pt` はプロバイダID(App Store Connect の「App アナリティクス」→「キャンペーンリンクを作成」で見える。
 道場シリーズの `CrossPromo.providerToken` と同じ値)。ASC の「キャンペーン」で `web_site` からの流入が数えられる。
