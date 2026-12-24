@@ -12,7 +12,7 @@
 {%- endmacro %}
 
 {% macro app_card(app) -%}
-<a class="app-card" href="/apps/{{ app.slug }}/">
+<a class="app-card" href="{{ root }}/apps/{{ app.slug }}/">
   <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="64" height="64" loading="lazy">
   <span class="app-card-text">
     <span class="app-card-name">{{ app.short_name }}</span>

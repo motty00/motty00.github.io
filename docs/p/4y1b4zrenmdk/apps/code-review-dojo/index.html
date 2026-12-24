@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>コードレビュー道場 - PRを読んで見抜く練習 | motty</title>
+<meta name="description" content="実務に近いPRの差分を読んで、バグやセキュリティの問題を見抜く練習アプリ。レビューする側に回り始めた、1〜2年目のエンジニア向けです。初級・中級の44問は無料です。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://motty00.github.io/p/4y1b4zrenmdk/apps/code-review-dojo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="コードレビュー道場 - PRを読んで見抜く練習 | motty">
+<meta property="og:description" content="実務に近いPRの差分を読んで、バグやセキュリティの問題を見抜く練習アプリ。レビューする側に回り始めた、1〜2年目のエンジニア向けです。初級・中級の44問は無料です。">
+<meta property="og:url" content="https://motty00.github.io/p/4y1b4zrenmdk/apps/code-review-dojo/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/apps/code-review-dojo/og.png?v=9410a8de">
+<meta property="og:image:alt" content="コードレビュー道場 のアイコン">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="コードレビュー道場 - PRを読んで見抜く練習 | motty">
+<meta name="twitter:description" content="実務に近いPRの差分を読んで、バグやセキュリティの問題を見抜く練習アプリ。レビューする側に回り始めた、1〜2年目のエンジニア向けです。初級・中級の44問は無料です。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/apps/code-review-dojo/og.png?v=9410a8de">
+<meta name="twitter:image:alt" content="コードレビュー道場 のアイコン">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6821554765">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "EducationalApplication", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u5b9f\u52d9\u306b\u8fd1\u3044PR\u306e\u5dee\u5206\u3092\u8aad\u3093\u3067\u3001\u30d0\u30b0\u3084\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u306e\u554f\u984c\u3092\u898b\u629c\u304f\u7df4\u7fd2\u30a2\u30d7\u30ea\u3002\u30ec\u30d3\u30e5\u30fc\u3059\u308b\u5074\u306b\u56de\u308a\u59cb\u3081\u305f\u30011\u301c2\u5e74\u76ee\u306e\u30a8\u30f3\u30b8\u30cb\u30a2\u5411\u3051\u3067\u3059\u3002\u521d\u7d1a\u30fb\u4e2d\u7d1a\u306e44\u554f\u306f\u7121\u6599\u3067\u3059\u3002", "downloadUrl": "https://apps.apple.com/jp/app/id6821554765?pt=129190736\u0026ct=web_site\u0026mt=8", "image": "https://motty00.github.io/assets/images/apps/code-review-dojo/og.png", "name": "\u30b3\u30fc\u30c9\u30ec\u30d3\u30e5\u30fc\u9053\u5834 - PR\u3092\u8aad\u3093\u3067\u898b\u629c\u304f\u7df4\u7fd2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "operatingSystem": "iOS", "url": "https://motty00.github.io/apps/code-review-dojo/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/p/4y1b4zrenmdk/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<article class="wrap app-page" style="--accent: #3340b8">
+  <div class="app-glow" aria-hidden="true"></div>
+  <header class="app-hero">
+    <img class="app-icon app-icon-large" src="/assets/images/apps/code-review-dojo/icon.png" alt="コードレビュー道場 のアイコン" width="120" height="120">
+    <div class="app-hero-text">
+      <h1>コードレビュー道場 - PRを読んで見抜く練習</h1>
+      <p class="app-tagline">PRの差分を読んで、問題を見抜く練習</p>
+      <p class="price-label">無料・App内課金あり</p>
+    </div>
+  </header>
+  <p class="app-description">実務に近いPRの差分を読んで、バグやセキュリティの問題を見抜く練習アプリ。レビューする側に回り始めた、1〜2年目のエンジニア向けです。初級・中級の44問は無料です。</p>
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6821554765?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="screenshots" aria-label="画面">
+    <div class="shot-strip">
+      <div class="device"><img src="/assets/images/apps/code-review-dojo/screenshot-1.webp" alt="コードレビュー道場 の画面 1" width="300" height="652" loading="eager"></div>
+      <div class="device"><img src="/assets/images/apps/code-review-dojo/screenshot-2.webp" alt="コードレビュー道場 の画面 2" width="300" height="652" loading="lazy"></div>
+      <div class="device"><img src="/assets/images/apps/code-review-dojo/screenshot-3.webp" alt="コードレビュー道場 の画面 3" width="300" height="652" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>できること</h2>
+    <ul>
+      <li><h3>差分の行をタップして指摘する</h3><p>怪しい行をタップして「バグ」「セキュリティ」などから指摘を選び、最後に LGTM か修正依頼かを決めます。問題のないPRもあります。</p></li>
+      <li><h3>PHP / Laravel と React / TypeScript</h3><p>N+1クエリやSQLインジェクション、useEffect の依存配列やXSSなど、それぞれ32問。100点満点で採点し、解説も読めます。</p></li>
+      <li><h3>伝え方も練習できる</h3><p>3つのレビューコメントから、相手に伝わる書き方を選ぶクイズつき。観点ごとの得意・苦手もレーダーチャートで分かります。</p></li>
+    </ul>
+  </section>
+
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6821554765?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="app-links">
+    <h2>サポート・ポリシー</h2>
+    <ul class="link-list">
+      <li><a href="/p/4y1b4zrenmdk/support/#code-review-dojo">サポート・よくある質問</a></li>
+      <li><a href="https://motty00.github.io/privacy-policies/code-review-dojo.html">プライバシーポリシー</a></li>
+    </ul>
+  </section>
+
+  <section class="other-apps">
+    <h2>ほかのアプリ</h2>
+    <div class="app-list">
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/linux-dojo/">
+  <img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Linux道場</span>
+    <span class="app-card-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/git-dojo/">
+  <img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Git道場</span>
+    <span class="app-card-tagline">コミットとブランチの図が動く、Gitの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/docker-dojo/">
+  <img class="app-icon" src="/assets/images/apps/docker-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Docker道場</span>
+    <span class="app-card-tagline">コンテナとイメージが図で動く、Dockerの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/query-quest/">
+  <img class="app-icon" src="/assets/images/apps/query-quest/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">クエリクエスト</span>
+    <span class="app-card-tagline">カードを並べてSQLを組む、パズルRPG</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

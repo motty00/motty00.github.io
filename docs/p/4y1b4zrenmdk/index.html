@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>motty — 個人開発のiOSアプリ</title>
+<meta name="description" content="「自分で使いたいもの」をAIと一緒に形にしている個人開発者 motty のiOSアプリ一覧。Linux・Git・Docker・SQL・コードレビューを図で学ぶアプリと、毎日の記録アプリ。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://motty00.github.io/p/4y1b4zrenmdk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="motty — 個人開発のiOSアプリ">
+<meta property="og:description" content="「自分で使いたいもの」をAIと一緒に形にしている個人開発者 motty のiOSアプリ一覧。Linux・Git・Docker・SQL・コードレビューを図で学ぶアプリと、毎日の記録アプリ。">
+<meta property="og:url" content="https://motty00.github.io/p/4y1b4zrenmdk/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/site/og.png?v=ca5817fb">
+<meta property="og:image:alt" content="motty の iPhone アプリのアイコンと画面">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="motty — 個人開発のiOSアプリ">
+<meta name="twitter:description" content="「自分で使いたいもの」をAIと一緒に形にしている個人開発者 motty のiOSアプリ一覧。Linux・Git・Docker・SQL・コードレビューを図で学ぶアプリと、毎日の記録アプリ。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/site/og.png?v=ca5817fb">
+<meta name="twitter:image:alt" content="motty の iPhone アプリのアイコンと画面">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u300c\u81ea\u5206\u3067\u4f7f\u3044\u305f\u3044\u3082\u306e\u300d\u3092AI\u3068\u4e00\u7dd2\u306b\u5f62\u306b\u3057\u3066\u3044\u308b\u500b\u4eba\u958b\u767a\u8005 motty \u306eiOS\u30a2\u30d7\u30ea\u4e00\u89a7\u3002Linux\u30fbGit\u30fbDocker\u30fbSQL\u30fb\u30b3\u30fc\u30c9\u30ec\u30d3\u30e5\u30fc\u3092\u56f3\u3067\u5b66\u3076\u30a2\u30d7\u30ea\u3068\u3001\u6bce\u65e5\u306e\u8a18\u9332\u30a2\u30d7\u30ea\u3002", "name": "motty \u2014 \u500b\u4eba\u958b\u767a\u306eiOS\u30a2\u30d7\u30ea", "url": "https://motty00.github.io/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/p/4y1b4zrenmdk/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">iPhone アプリの個人開発</p>
+      <h1><span class="line">自分で使いたいものを、</span><span class="line gradient-text">AIと一緒に</span><span class="line">形にしています。</span></h1>
+      <p class="hero-lead">motty です。iPhone のアプリを個人で開発しています。エンジニアの勉強で「図で見えたら分かるのに」と思ったことを学習アプリに、毎日続けたいことを暮らしのアプリにしています。</p>
+      <div class="hero-meta">
+        <a class="hero-cta" href="#apps">アプリを見る<span aria-hidden="true">↓</span></a>
+        <p class="hero-stat"><strong>8</strong>本のiPhone アプリ</p>
+      </div>
+      <nav class="dock" aria-label="アプリへ移動">
+        <a href="#linux-dojo" style="--accent: #2f8a4e" title="Linux道場">
+          <img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="Linux道場" width="52" height="52">
+        </a>
+        <a href="#git-dojo" style="--accent: #ee6a24" title="Git道場">
+          <img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="Git道場" width="52" height="52">
+        </a>
+        <a href="#docker-dojo" style="--accent: #2370d9" title="Docker道場">
+          <img class="app-icon" src="/assets/images/apps/docker-dojo/icon.png" alt="Docker道場" width="52" height="52">
+        </a>
+        <a href="#code-review-dojo" style="--accent: #3340b8" title="コードレビュー道場">
+          <img class="app-icon" src="/assets/images/apps/code-review-dojo/icon.png" alt="コードレビュー道場" width="52" height="52">
+        </a>
+        <a href="#query-quest" style="--accent: #6b3aa0" title="クエリクエスト">
+          <img class="app-icon" src="/assets/images/apps/query-quest/icon.png" alt="クエリクエスト" width="52" height="52">
+        </a>
+        <a href="#marutsuke-diary" style="--accent: #dd4e52" title="まるつけ日記">
+          <img class="app-icon" src="/assets/images/apps/marutsuke-diary/icon.png" alt="まるつけ日記" width="52" height="52">
+        </a>
+        <a href="#buddy-diet" style="--accent: #f27a4f" title="バディダイエット">
+          <img class="app-icon" src="/assets/images/apps/buddy-diet/icon.png" alt="バディダイエット" width="52" height="52">
+        </a>
+        <a href="#ikitaicho" style="--accent: #b4481d" title="いきたい帖">
+          <img class="app-icon" src="/assets/images/apps/ikitaicho/icon.png" alt="いきたい帖" width="52" height="52">
+        </a>
+      </nav>
+    </div>
+    <div class="hero-devices" aria-hidden="true" data-hero-pool='[{"height": 652, "src": "/assets/images/apps/linux-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/git-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/docker-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/code-review-dojo/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/query-quest/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/marutsuke-diary/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/buddy-diet/screenshot-1.webp"}, {"height": 652, "src": "/assets/images/apps/ikitaicho/screenshot-1.webp"}]'>
+      <div class="device device-hero device-hero-1 hero-random"><img alt="" width="300" height="652"></div>
+      <div class="device device-hero device-hero-2 hero-random"><img alt="" width="300" height="652"></div>
+      <div class="device device-hero device-hero-3 hero-random"><img alt="" width="300" height="652"></div>
+      <noscript>
+        <div class="device device-hero device-hero-1"><img src="/assets/images/apps/linux-dojo/screenshot-1.webp" alt="" width="300" height="652"></div>
+        <div class="device device-hero device-hero-2"><img src="/assets/images/apps/query-quest/screenshot-1.webp" alt="" width="300" height="652"></div>
+        <div class="device device-hero device-hero-3"><img src="/assets/images/apps/ikitaicho/screenshot-1.webp" alt="" width="300" height="652"></div>
+      </noscript>
+    </div>
+    <script>
+      (function () {
+        var box = document.currentScript.previousElementSibling;
+        var pool = JSON.parse(box.getAttribute("data-hero-pool"));
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        box.querySelectorAll(".hero-random img").forEach(function (img, k) {
+          img.height = pool[k].height;
+          img.src = pool[k].src;
+        });
+      })();
+    </script>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <button class="marquee-toggle" type="button" data-marquee-toggle aria-pressed="false" aria-label="画面の動きを止める" data-label-pause="画面の動きを止める" data-label-play="画面の動きを再開する"><span class="icon-pause" aria-hidden="true"></span><span class="icon-play" aria-hidden="true"></span></button>
+<section class="marquee" aria-label="アプリの画面">
+  <div class="marquee-track">
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/linux-dojo/"  style="--accent: #2f8a4e">
+      <img src="/assets/images/apps/linux-dojo/thumb-1.webp" alt="Linux道場 の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/git-dojo/"  style="--accent: #ee6a24">
+      <img src="/assets/images/apps/git-dojo/thumb-1.webp" alt="Git道場 の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/docker-dojo/"  style="--accent: #2370d9">
+      <img src="/assets/images/apps/docker-dojo/thumb-1.webp" alt="Docker道場 の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/code-review-dojo/"  style="--accent: #3340b8">
+      <img src="/assets/images/apps/code-review-dojo/thumb-1.webp" alt="コードレビュー道場 の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/query-quest/"  style="--accent: #6b3aa0">
+      <img src="/assets/images/apps/query-quest/thumb-1.webp" alt="クエリクエスト の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/"  style="--accent: #dd4e52">
+      <img src="/assets/images/apps/marutsuke-diary/thumb-1.webp" alt="まるつけ日記 の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/buddy-diet/"  style="--accent: #f27a4f">
+      <img src="/assets/images/apps/buddy-diet/thumb-1.webp" alt="バディダイエット の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/ikitaicho/"  style="--accent: #b4481d">
+      <img src="/assets/images/apps/ikitaicho/thumb-1.webp" alt="いきたい帖 の画面 1" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/linux-dojo/"  style="--accent: #2f8a4e">
+      <img src="/assets/images/apps/linux-dojo/thumb-2.webp" alt="Linux道場 の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/git-dojo/"  style="--accent: #ee6a24">
+      <img src="/assets/images/apps/git-dojo/thumb-2.webp" alt="Git道場 の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/docker-dojo/"  style="--accent: #2370d9">
+      <img src="/assets/images/apps/docker-dojo/thumb-2.webp" alt="Docker道場 の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/code-review-dojo/"  style="--accent: #3340b8">
+      <img src="/assets/images/apps/code-review-dojo/thumb-2.webp" alt="コードレビュー道場 の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/query-quest/"  style="--accent: #6b3aa0">
+      <img src="/assets/images/apps/query-quest/thumb-2.webp" alt="クエリクエスト の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/"  style="--accent: #dd4e52">
+      <img src="/assets/images/apps/marutsuke-diary/thumb-2.webp" alt="まるつけ日記 の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/buddy-diet/"  style="--accent: #f27a4f">
+      <img src="/assets/images/apps/buddy-diet/thumb-2.webp" alt="バディダイエット の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/ikitaicho/"  style="--accent: #b4481d">
+      <img src="/assets/images/apps/ikitaicho/thumb-2.webp" alt="いきたい帖 の画面 2" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/linux-dojo/"  style="--accent: #2f8a4e">
+      <img src="/assets/images/apps/linux-dojo/thumb-3.webp" alt="Linux道場 の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/git-dojo/"  style="--accent: #ee6a24">
+      <img src="/assets/images/apps/git-dojo/thumb-3.webp" alt="Git道場 の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/docker-dojo/"  style="--accent: #2370d9">
+      <img src="/assets/images/apps/docker-dojo/thumb-3.webp" alt="Docker道場 の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/code-review-dojo/"  style="--accent: #3340b8">
+      <img src="/assets/images/apps/code-review-dojo/thumb-3.webp" alt="コードレビュー道場 の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/query-quest/"  style="--accent: #6b3aa0">
+      <img src="/assets/images/apps/query-quest/thumb-3.webp" alt="クエリクエスト の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/"  style="--accent: #dd4e52">
+      <img src="/assets/images/apps/marutsuke-diary/thumb-3.webp" alt="まるつけ日記 の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/buddy-diet/"  style="--accent: #f27a4f">
+      <img src="/assets/images/apps/buddy-diet/thumb-3.webp" alt="バディダイエット の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/ikitaicho/"  style="--accent: #b4481d">
+      <img src="/assets/images/apps/ikitaicho/thumb-3.webp" alt="いきたい帖 の画面 3" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/linux-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #2f8a4e">
+      <img src="/assets/images/apps/linux-dojo/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/git-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #ee6a24">
+      <img src="/assets/images/apps/git-dojo/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/docker-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #2370d9">
+      <img src="/assets/images/apps/docker-dojo/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/code-review-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #3340b8">
+      <img src="/assets/images/apps/code-review-dojo/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/query-quest/" aria-hidden="true" tabindex="-1" style="--accent: #6b3aa0">
+      <img src="/assets/images/apps/query-quest/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/" aria-hidden="true" tabindex="-1" style="--accent: #dd4e52">
+      <img src="/assets/images/apps/marutsuke-diary/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/buddy-diet/" aria-hidden="true" tabindex="-1" style="--accent: #f27a4f">
+      <img src="/assets/images/apps/buddy-diet/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/ikitaicho/" aria-hidden="true" tabindex="-1" style="--accent: #b4481d">
+      <img src="/assets/images/apps/ikitaicho/thumb-1.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/linux-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #2f8a4e">
+      <img src="/assets/images/apps/linux-dojo/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/git-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #ee6a24">
+      <img src="/assets/images/apps/git-dojo/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/docker-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #2370d9">
+      <img src="/assets/images/apps/docker-dojo/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/code-review-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #3340b8">
+      <img src="/assets/images/apps/code-review-dojo/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/query-quest/" aria-hidden="true" tabindex="-1" style="--accent: #6b3aa0">
+      <img src="/assets/images/apps/query-quest/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/" aria-hidden="true" tabindex="-1" style="--accent: #dd4e52">
+      <img src="/assets/images/apps/marutsuke-diary/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/buddy-diet/" aria-hidden="true" tabindex="-1" style="--accent: #f27a4f">
+      <img src="/assets/images/apps/buddy-diet/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/ikitaicho/" aria-hidden="true" tabindex="-1" style="--accent: #b4481d">
+      <img src="/assets/images/apps/ikitaicho/thumb-2.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/linux-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #2f8a4e">
+      <img src="/assets/images/apps/linux-dojo/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/git-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #ee6a24">
+      <img src="/assets/images/apps/git-dojo/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/docker-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #2370d9">
+      <img src="/assets/images/apps/docker-dojo/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/code-review-dojo/" aria-hidden="true" tabindex="-1" style="--accent: #3340b8">
+      <img src="/assets/images/apps/code-review-dojo/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/query-quest/" aria-hidden="true" tabindex="-1" style="--accent: #6b3aa0">
+      <img src="/assets/images/apps/query-quest/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/" aria-hidden="true" tabindex="-1" style="--accent: #dd4e52">
+      <img src="/assets/images/apps/marutsuke-diary/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/buddy-diet/" aria-hidden="true" tabindex="-1" style="--accent: #f27a4f">
+      <img src="/assets/images/apps/buddy-diet/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+    <a class="device device-mini" href="/p/4y1b4zrenmdk/apps/ikitaicho/" aria-hidden="true" tabindex="-1" style="--accent: #b4481d">
+      <img src="/assets/images/apps/ikitaicho/thumb-3.webp" alt="" width="120" height="261" loading="lazy">
+    </a>
+  </div>
+</section>
+</div>
+
+<div id="apps">
+  <section class="group wrap">
+    <header class="group-head reveal">
+      <span class="group-number">01</span>
+      <div>
+        <h2>学習</h2>
+        <p>コマンドを打つと図が動く。手を動かして覚えるシリーズです。</p>
+      </div>
+    </header>
+    <article class="showcase reveal" id="linux-dojo" style="--accent: #2f8a4e">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="Linux道場 のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/linux-dojo/">Linux道場</a></h3>
+            <p class="showcase-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">コマンドを打つと、ファイルやデータの流れが図になって動く。はじめてのLinux・ターミナルを、目で見て覚える入門アプリです。L1〜L5のレッスンは無料で、登録も本物のサーバーもいりません。</p>
+        <ul class="showcase-features">
+          <li>打ったコマンドが、図になって流れる</li>
+          <li>失敗を先に体験して覚える</li>
+          <li>現場のトラブルを通しで解く</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6815030363?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/linux-dojo/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/linux-dojo/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/linux-dojo/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/linux-dojo/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/linux-dojo/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+    <article class="showcase reveal" id="git-dojo" style="--accent: #ee6a24">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="Git道場 のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/git-dojo/">Git道場</a></h3>
+            <p class="showcase-tagline">コミットとブランチの図が動く、Gitの入門</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">コマンドを打つと、コミットとブランチの図がその場で動く。はじめてのGitを、手を動かして覚える初心者向けアプリです。レベル1〜4の30レッスンは無料で、PCに何も入れずに始められます。</p>
+        <ul class="showcase-features">
+          <li>打ったコマンドが、図になって動く</li>
+          <li>チームでの作業も練習できる</li>
+          <li>rebase や reflog も予行演習</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6797004126?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/git-dojo/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/git-dojo/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/git-dojo/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/git-dojo/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/git-dojo/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+    <article class="showcase reveal" id="docker-dojo" style="--accent: #2370d9">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/docker-dojo/icon.png" alt="Docker道場 のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/docker-dojo/">Docker道場</a></h3>
+            <p class="showcase-tagline">コンテナとイメージが図で動く、Dockerの入門</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">コマンドを打つと、コンテナやイメージが図になって動く。はじめてのDockerを、手を動かして覚える初心者向けアプリです。レベル1〜4の28レッスンは無料で、PCに何も入れずに始められます。</p>
+        <ul class="showcase-features">
+          <li>イメージとコンテナの関係が見える</li>
+          <li>Dockerfile と Compose まで</li>
+          <li>現場のトラブルを予行演習</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6792427280?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/docker-dojo/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/docker-dojo/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/docker-dojo/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/docker-dojo/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/docker-dojo/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+    <article class="showcase reveal" id="code-review-dojo" style="--accent: #3340b8">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/code-review-dojo/icon.png" alt="コードレビュー道場 のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/code-review-dojo/">コードレビュー道場</a></h3>
+            <p class="showcase-tagline">PRの差分を読んで、問題を見抜く練習</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">実務に近いPRの差分を読んで、バグやセキュリティの問題を見抜く練習アプリ。レビューする側に回り始めた、1〜2年目のエンジニア向けです。初級・中級の44問は無料です。</p>
+        <ul class="showcase-features">
+          <li>差分の行をタップして指摘する</li>
+          <li>PHP / Laravel と React / TypeScript</li>
+          <li>伝え方も練習できる</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6821554765?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/code-review-dojo/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/code-review-dojo/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/code-review-dojo/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/code-review-dojo/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/code-review-dojo/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+    <article class="showcase reveal" id="query-quest" style="--accent: #6b3aa0">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/query-quest/icon.png" alt="クエリクエスト のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/query-quest/">クエリクエスト</a></h3>
+            <p class="showcase-tagline">カードを並べてSQLを組む、パズルRPG</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">キーボードを使わずに、SQLが身につくパズルRPG。カードを並べてクエリを組み、詠唱してモンスターを倒します。冒険の全24ステージは無料で、アカウント登録なしで遊べます。</p>
+        <ul class="showcase-features">
+          <li>カードを並べるだけで、SQLになる</li>
+          <li>SELECT から JOIN まで24ステージ</li>
+          <li>間違えたところから覚えられる</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6837672022?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/query-quest/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/query-quest/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/query-quest/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/query-quest/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/query-quest/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+  </section>
+  <section class="group wrap">
+    <header class="group-head reveal">
+      <span class="group-number">02</span>
+      <div>
+        <h2>暮らし</h2>
+        <p>毎日を少しだけ続けやすくするアプリです。</p>
+      </div>
+    </header>
+    <article class="showcase reveal" id="marutsuke-diary" style="--accent: #dd4e52">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/marutsuke-diary/icon.png" alt="まるつけ日記 のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/marutsuke-diary/">まるつけ日記</a></h3>
+            <p class="showcase-tagline">今日の自分を点数で記録する、10秒日記</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">1日10秒で、今日の自分に0〜100点の点数をつける日記アプリです。入力は点数だけなので、日記が苦手でも毎日の習慣になります。</p>
+        <ul class="showcase-features">
+          <li>点数をつけるだけで記録完了</li>
+          <li>低い点数の日も責めない</li>
+          <li>自分の傾向が見えてくる</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6821823202?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/marutsuke-diary/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/marutsuke-diary/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/marutsuke-diary/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+    <article class="showcase reveal" id="buddy-diet" style="--accent: #f27a4f">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/buddy-diet/icon.png" alt="バディダイエット のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/buddy-diet/">バディダイエット</a></h3>
+            <p class="showcase-tagline">相棒と歩数で勝負する、ウォーキングと体重の記録</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">相棒(バディ)と毎日の歩数で勝負しながら続ける、ウォーキングと体重の記録アプリです。ひとりで続けるのがむずかしい人のために作りました。</p>
+        <ul class="showcase-features">
+          <li>毎日の勝負は歩数</li>
+          <li>入力は体重だけ</li>
+          <li>期限日に最終決着</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6799371586?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/buddy-diet/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/buddy-diet/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/buddy-diet/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/buddy-diet/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/buddy-diet/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+    <article class="showcase reveal" id="ikitaicho" style="--accent: #b4481d">
+      <div class="showcase-text">
+        <div class="showcase-head">
+          <img class="app-icon" src="/assets/images/apps/ikitaicho/icon.png" alt="いきたい帖 のアイコン" width="72" height="72" loading="lazy">
+          <div>
+            <h3><a href="/p/4y1b4zrenmdk/apps/ikitaicho/">いきたい帖</a></h3>
+            <p class="showcase-tagline">行きたい店を集めて、行ったら記録する</p>
+            <p class="price-label">無料・App内課金あり</p>
+          </div>
+        </div>
+        <p class="showcase-description">SNS や地図で見つけた行きたい店を、共有ボタンひとつで保存。行ったら10秒で記録して、自分だけの「好きな店ランキング」を育てていくアプリです。アカウント登録はいりません。</p>
+        <ul class="showcase-features">
+          <li>共有ボタンから保存</li>
+          <li>10秒で「行った!」を記録</li>
+          <li>二択で比べるだけのランキング</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="store-link store-small" href="https://apps.apple.com/jp/app/id6829164332?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a>
+          <a class="detail-link" href="/p/4y1b4zrenmdk/apps/ikitaicho/">詳しく見る<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="showcase-visual" href="/p/4y1b4zrenmdk/apps/ikitaicho/" tabindex="-1" aria-hidden="true">
+        <span class="device phone phone-1"><img src="/assets/images/apps/ikitaicho/screenshot-1.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-2"><img src="/assets/images/apps/ikitaicho/screenshot-2.webp" alt="" width="300" height="652" loading="lazy"></span>
+        <span class="device phone phone-3"><img src="/assets/images/apps/ikitaicho/screenshot-3.webp" alt="" width="300" height="652" loading="lazy"></span>
+      </a>
+    </article>
+  </section>
+</div>
+<section class="about wrap reveal">
+  <div class="about-card">
+    <img class="about-mark" src="/assets/images/site/apple-touch-icon.png" alt="" width="72" height="72" loading="lazy">
+    <div class="about-text">
+      <h2>motty について</h2>
+      <p>iPhone アプリを個人で開発しています。新しいアプリやアップデートのお知らせは X でお届けします。感想やご要望もお気軽にどうぞ。</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

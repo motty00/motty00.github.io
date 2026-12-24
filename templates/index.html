@@ -56,7 +56,7 @@
   <div class="marquee-track">
   {% for copy in [1, 2] %}
     {% for i in range(3) %}{% for app in apps %}
-    <a class="device device-mini" href="/apps/{{ app.slug }}/" {% if copy == 2 %}aria-hidden="true" tabindex="-1"{% endif %} style="--accent: {{ app.accent }}">
+    <a class="device device-mini" href="{{ root }}/apps/{{ app.slug }}/" {% if copy == 2 %}aria-hidden="true" tabindex="-1"{% endif %} style="--accent: {{ app.accent }}">
       <img src="/assets/images/apps/{{ app.slug }}/{{ app.thumbnails[i] }}" alt="{{ t.screenshot_alt.format(name=app.short_name, n=i + 1) if copy == 1 else '' }}" width="120" height="{{ (app.screenshot_height * 0.4) | round | int }}" loading="lazy">
     </a>
     {% endfor %}{% endfor %}
@@ -81,7 +81,7 @@
         <div class="showcase-head">
           <img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="{{ t.icon_alt.format(name=app.short_name) }}" width="72" height="72" loading="lazy">
           <div>
-            <h3><a href="/apps/{{ app.slug }}/">{{ app.short_name }}</a></h3>
+            <h3><a href="{{ root }}/apps/{{ app.slug }}/">{{ app.short_name }}</a></h3>
             <p class="showcase-tagline">{{ app.tagline }}</p>
             <p class="price-label">{{ app.price_label }}</p>
           </div>
@@ -94,10 +94,10 @@
         </ul>
         <div class="showcase-actions">
           {{ app_store_button(app, 'small') }}
-          <a class="detail-link" href="/apps/{{ app.slug }}/">{{ t.detail_link }}<span aria-hidden="true">→</span></a>
+          <a class="detail-link" href="{{ root }}/apps/{{ app.slug }}/">{{ t.detail_link }}<span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <a class="showcase-visual" href="/apps/{{ app.slug }}/" tabindex="-1" aria-hidden="true">
+      <a class="showcase-visual" href="{{ root }}/apps/{{ app.slug }}/" tabindex="-1" aria-hidden="true">
       {% for shot in app.screenshots[:3] %}
         <span class="device phone phone-{{ loop.index }}"><img src="/assets/images/apps/{{ app.slug }}/{{ shot }}" alt="" width="300" height="{{ app.screenshot_height }}" loading="lazy"></span>
       {% endfor %}

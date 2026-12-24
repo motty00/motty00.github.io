@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>サポート | motty</title>
+<meta name="description" content="motty のiOSアプリのよくある質問と、お問い合わせ先です。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://motty00.github.io/p/4y1b4zrenmdk/support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="サポート | motty">
+<meta property="og:description" content="motty のiOSアプリのよくある質問と、お問い合わせ先です。">
+<meta property="og:url" content="https://motty00.github.io/p/4y1b4zrenmdk/support/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/site/og.png?v=ca5817fb">
+<meta property="og:image:alt" content="motty の iPhone アプリのアイコンと画面">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="サポート | motty">
+<meta name="twitter:description" content="motty のiOSアプリのよくある質問と、お問い合わせ先です。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/site/og.png?v=ca5817fb">
+<meta name="twitter:image:alt" content="motty の iPhone アプリのアイコンと画面">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/p/4y1b4zrenmdk/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<div class="wrap support-page">
+  <h1>サポート</h1>
+  <p>アプリごとのよくある質問です。解決しないときは、下のお問い合わせ先までご連絡ください。</p>
+  <nav class="jump" aria-label="アプリを選ぶ">
+<a href="#linux-dojo"><img src="/assets/images/apps/linux-dojo/icon.png" alt="" width="28" height="28" loading="lazy">Linux道場</a><a href="#git-dojo"><img src="/assets/images/apps/git-dojo/icon.png" alt="" width="28" height="28" loading="lazy">Git道場</a><a href="#docker-dojo"><img src="/assets/images/apps/docker-dojo/icon.png" alt="" width="28" height="28" loading="lazy">Docker道場</a><a href="#code-review-dojo"><img src="/assets/images/apps/code-review-dojo/icon.png" alt="" width="28" height="28" loading="lazy">コードレビュー道場</a><a href="#query-quest"><img src="/assets/images/apps/query-quest/icon.png" alt="" width="28" height="28" loading="lazy">クエリクエスト</a><a href="#marutsuke-diary"><img src="/assets/images/apps/marutsuke-diary/icon.png" alt="" width="28" height="28" loading="lazy">まるつけ日記</a><a href="#buddy-diet"><img src="/assets/images/apps/buddy-diet/icon.png" alt="" width="28" height="28" loading="lazy">バディダイエット</a><a href="#ikitaicho"><img src="/assets/images/apps/ikitaicho/icon.png" alt="" width="28" height="28" loading="lazy">いきたい帖</a>  </nav>
+  <section class="faq" id="linux-dojo">
+    <h2><img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/linux-dojo/">Linux道場</a></h2>
+    <details>
+      <summary>購入した「広告非表示」「L6 実務シナリオ編」を復元したい</summary>
+      <div class="answer"><p>アプリの設定画面（ホーム右上の歯車）→「購入を復元」をタップしてください。購入時と同じApple Accountでサインインしている必要があります。機種変更後も同じ手順で復元できます。</p></div>
+    </details>
+    <details>
+      <summary>オフラインで使えますか?</summary>
+      <div class="answer"><p>はい。すべてのレッスンとシミュレータは端末内で完結しており、通信なしで動作します。</p></div>
+    </details>
+    <details>
+      <summary>本物のLinux環境は必要ですか?</summary>
+      <div class="answer"><p>不要です。アプリ内のシミュレータが bash と coreutils の挙動（エラーメッセージ含む）を再現します。</p></div>
+    </details>
+    <details>
+      <summary>実装されていないコマンドはありますか?</summary>
+      <div class="answer"><p>あります。v1 では sed / awk / エディタ（vi・nano）/ tail -f・top などの常駐系 / ssh / cron は扱っていません。学習の中心はファイル操作・検索・パイプ・リダイレクト・権限・プロセス・簡単なシェルスクリプトです。</p></div>
+    </details>
+    <details>
+      <summary>学習の進捗を消したい／やり直したい</summary>
+      <div class="answer"><p>レッスンは何度でも開き直せます。開き直すと初期状態からやり直しになります。</p></div>
+    </details>
+    <details>
+      <summary>打ち間違えた／元に戻したい</summary>
+      <div class="answer"><p>プレイ画面の右上にある矢印ボタンで、直前のコマンドを取り消せます。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/linux-dojo.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="git-dojo">
+    <h2><img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/git-dojo/">Git道場</a></h2>
+    <details>
+      <summary>購入した「広告非表示」「レベル5 実務シナリオ編」を復元したい</summary>
+      <div class="answer"><p>アプリの設定画面（ホーム右上の歯車）→「購入を復元」をタップしてください。購入時と同じApple Accountでサインインしている必要があります。機種変更後も同じ手順で復元できます。</p></div>
+    </details>
+    <details>
+      <summary>オフラインで使えますか?</summary>
+      <div class="answer"><p>はい。すべてのレッスンとシミュレータは端末内で完結しており、通信なしで動作します。</p></div>
+    </details>
+    <details>
+      <summary>本物のGit環境は必要ですか?</summary>
+      <div class="answer"><p>不要です。アプリ内のシミュレータがGitの挙動（エラーメッセージ含む）を再現します。GitHubアカウントも必要ありません。</p></div>
+    </details>
+    <details>
+      <summary>git checkout が使えません</summary>
+      <div class="answer"><p>本アプリは現代のGitの推奨に合わせて、ブランチの移動は <code>git switch</code>、ファイルの復元は <code>git restore</code> で教えています。<code>checkout</code> はこの2つの役割を兼ねていた古いコマンドで、レッスン内の深掘りカードで補足しています。</p></div>
+    </details>
+    <details>
+      <summary>腕試しモードとは何ですか?</summary>
+      <div class="answer"><p>「レベル5 実務シナリオ編」に含まれる反復演習モードです。rebase・cherry-pick・revert・amend のお題がランダムに出題され、解くたびに通算クリア数が増えていきます。</p></div>
+    </details>
+    <details>
+      <summary>学習の進捗を消したい／やり直したい</summary>
+      <div class="answer"><p>各レッスン内のメニュー（右上の「…」）から「最初からやり直す」で個別にやり直せます。ゴールのない自由実験場として「サンドボックス」もご利用いただけます。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/git-dojo.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="docker-dojo">
+    <h2><img class="app-icon" src="/assets/images/apps/docker-dojo/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/docker-dojo/">Docker道場</a></h2>
+    <details>
+      <summary>購入した「広告非表示」「レベル5 実務シナリオ編」を復元したい</summary>
+      <div class="answer"><p>アプリの設定画面（ホーム右上の歯車）→「購入を復元」をタップしてください。購入時と同じApple Accountでサインインしている必要があります。機種変更後も同じ手順で復元できます。</p></div>
+    </details>
+    <details>
+      <summary>オフラインで使えますか?</summary>
+      <div class="answer"><p>はい。すべてのレッスンとシミュレータは端末内で完結しており、通信なしで動作します。</p></div>
+    </details>
+    <details>
+      <summary>本物のDocker環境は必要ですか?</summary>
+      <div class="answer"><p>不要です。アプリ内のシミュレータがDockerの挙動（エラーメッセージ含む）を再現します。</p></div>
+    </details>
+    <details>
+      <summary>学習の進捗を消したい／やり直したい</summary>
+      <div class="answer"><p>各レッスン内のメニュー（右上の「…」）から「最初からやり直す」で個別にやり直せます。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/docker-dojo.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="code-review-dojo">
+    <h2><img class="app-icon" src="/assets/images/apps/code-review-dojo/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/code-review-dojo/">コードレビュー道場</a></h2>
+    <details>
+      <summary>購入した「上級パック」「広告非表示」を復元したい</summary>
+      <div class="answer"><p>アプリの設定画面(ホーム右上の歯車)→「購入を復元」をタップしてください。購入時と同じApple Accountでサインインしている必要があります。機種変更後も同じ手順で復元できます。</p></div>
+    </details>
+    <details>
+      <summary>オフラインで使えますか?</summary>
+      <div class="answer"><p>はい。問題と採点はすべて端末内で完結しており、通信なしで解けます(広告の表示のみ通信します)。</p></div>
+    </details>
+    <details>
+      <summary>採点はどのように行われますか?</summary>
+      <div class="answer"><p>指摘した行(前後1行まで許容)と、選んだ観点・項目を正解と照らし合わせて採点します。項目が違っても大分類が合っていれば部分点が入ります。問題のない行への指摘は減点になるので、「とりあえず全部指摘」は通用しません。LGTMか修正依頼かの判断も点数に含まれます。70点以上でクリアです。</p></div>
+    </details>
+    <details>
+      <summary>上級パックには何が入っていますか?</summary>
+      <div class="answer"><p>Laravel・React それぞれの上級問題(No.23〜32、各10問)が解けるようになります。初級・中級の問題と機能はすべて無料です。今後追加する言語の上級問題も、同じパックで解けるようになります。広告は消えないので、広告を消したい場合は「広告非表示」をお求めください。</p></div>
+    </details>
+    <details>
+      <summary>解答の記録を消したい</summary>
+      <div class="answer"><p>問題は何度でも解き直せます。ベストスコアは残り、苦手分析は各問題の最新の挑戦で集計し直されます。記録をすべて消したい場合は、アプリを削除して再インストールしてください(購入は「購入を復元」で戻せます)。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/code-review-dojo.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="query-quest">
+    <h2><img class="app-icon" src="/assets/images/apps/query-quest/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/query-quest/">クエリクエスト</a></h2>
+    <details>
+      <summary>オフラインで使えますか?</summary>
+      <div class="answer"><p>はい。お題・データベース・判定はすべて端末内にあり、通信なしで遊べます(広告の表示のみ通信します)。</p></div>
+    </details>
+    <details>
+      <summary>正解の書き方と違うのに正解になりました</summary>
+      <div class="answer"><p>組んだクエリを実際に実行し、正解のクエリと同じ結果になれば正解です。書き方が違っても結果が同じなら正解(別解OK)になります。列名や別名(AS)の違いは問いません。行の順番は、お題に並べ替えの指示があるときだけ比べます。</p></div>
+    </details>
+    <details>
+      <summary>難易度「スロット」と「フリー」の違いは?</summary>
+      <div class="answer"><p>「スロット」は SELECT や FROM などの枠があらかじめ並んでいて、空いている枠にカードをはめていく方式です。期待する結果も表示されます。「フリー」は句の順番も含めてすべて自分で組み立てる方式で、似たカードが混ざり、文法が成立していなくても詠唱できてしまいます。どちらも時間制限はありません。</p></div>
+    </details>
+    <details>
+      <summary>広告を見たのに復活・ヒントが得られません</summary>
+      <div class="answer"><p>報酬は広告を最後まで見たときに受け取れます。途中で閉じた場合は受け取れません。「広告を読み込めませんでした」と表示されたときは、通信状況を確認し、少し時間をおいてからお試しください。なお、復活は1回の挑戦につき1回まで、エンドレスダンジョンでの広告によるヒント追加も1回の挑戦につき1回までです。</p></div>
+    </details>
+    <details>
+      <summary>購入を復元したい / 機種変更したとき</summary>
+      <div class="answer"><p>ホームの「ショップ・広告非表示」(広告非表示を購入済みの場合は「ショップ」)を開き、「購入を復元」をタップしてください。購入したときと同じ Apple Account でサインインしている必要があります。機種変更や再インストールのあとも、同じ手順で「広告非表示」と「ダンジョン解放」が戻ります。</p></div>
+    </details>
+    <details>
+      <summary>記録を別の端末に引き継げますか?</summary>
+      <div class="answer"><p>記録は端末の中だけに保存しているため、引き継ぎの機能はありません。購入した「広告非表示」「ダンジョン解放」は、「購入を復元」で新しい端末に戻せます。</p></div>
+    </details>
+    <details>
+      <summary>記録を最初からやり直したい</summary>
+      <div class="answer"><p>アプリを削除して再インストールしてください。進行状況・レベル・エンドレスダンジョンの記録がすべて消えます(購入は「購入を復元」で戻せます)。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/query-quest.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="marutsuke-diary">
+    <h2><img class="app-icon" src="/assets/images/apps/marutsuke-diary/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/marutsuke-diary/">まるつけ日記</a></h2>
+    <details>
+      <summary>どんなアプリですか?</summary>
+      <div class="answer"><p>1日10秒で、今日の自分に0〜100点の点数をつける日記アプリです。点数だけで記録は完了し、タグ(「よく眠れた」「運動した」など)とひとことメモは任意です。記録がたまると、どんな日に点数が高くなりやすいか、自分が機嫌よく過ごせる条件が見えてきます。</p></div>
+    </details>
+    <details>
+      <summary>記録を忘れた日をあとから入力できますか?</summary>
+      <div class="answer"><p>過去7日までさかのぼって新しく記録できます。すでに記録した日は、カレンダーから何日前の分でも書き直せます。</p></div>
+    </details>
+    <details>
+      <summary>夜中(0時〜4時)に記録するとどうなりますか?</summary>
+      <div class="answer"><p>「前日分として記録しますか?」と確認します。寝る前に前日の分をつけるときにご利用ください。</p></div>
+    </details>
+    <details>
+      <summary>タグ別の傾向はいつから見られますか?</summary>
+      <div class="answer"><p>記録が21日分たまると、ふりかえり画面でタグ別の傾向が見られるようになります。傾向は直近90日の記録から計算し、データが十分なタグだけを表示します。表示される傾向は相関であり、因果関係を示すものではありません。</p></div>
+    </details>
+    <details>
+      <summary>連続記録が途切れてしまいました</summary>
+      <div class="answer"><p>大丈夫です。途切れても、これまでの累計の記録日数はそのまま残ります。今日からまた始めましょう。</p></div>
+    </details>
+    <details>
+      <summary>ウィジェットから記録できますか?</summary>
+      <div class="answer"><p>ホーム画面に「まるつけ日記」のウィジェットを追加すると、アプリを開かずに点数を記録できます。夜中(0時〜4時)はウィジェットからは記録できないため、アプリから記録してください。</p></div>
+    </details>
+    <details>
+      <summary>有料版で何ができますか?</summary>
+      <div class="answer"><p>タグ別の傾向と翌日への影響を、何点ちがうかまですべての順位で見られます。そのほか、毎週の「今週の通知表」(週報)、年間カレンダー、広告の非表示が利用できます。記録・カレンダー・推移グラフ・曜日別の平均点は無料でずっと使えます。</p></div>
+    </details>
+    <details>
+      <summary>購入を復元したい / 機種変更したとき</summary>
+      <div class="answer"><p>「設定」タブ →「購入を復元」をタップしてください。購入時と同じApple Accountでサインインしている必要があります。</p>
+<p>記録データは端末内にのみ保存されています(iCloud同期は行いません)。機種変更の際は、端末のバックアップから新しい端末へ復元すると記録を引き継げます。</p></div>
+    </details>
+    <details>
+      <summary>サブスクリプションを解約したい</summary>
+      <div class="answer"><p>iOSの「設定」→ ご自身のApple Account →「サブスクリプション」から解約できます。アプリの「設定」タブ →「サブスクリプションの管理」からも開けます。無料トライアル中に解約した場合、料金は発生しません(期間終了の24時間前までに手続きしてください)。解約しても、これまでの記録が消えることはありません。</p></div>
+    </details>
+    <details>
+      <summary>通知の時刻を変えたい / 止めたい</summary>
+      <div class="answer"><p>アプリの「設定」タブ →「リマインドの時刻」で変更できます。通知はその日にまだ記録していないときだけ届きます。止めたい場合は、iOSの「設定」→「通知」→「まるつけ日記」からオフにしてください。</p></div>
+    </details>
+    <details>
+      <summary>データをすべて消したい</summary>
+      <div class="answer"><p>アプリの「設定」タブ →「すべてのデータを削除」から削除できます。削除した記録は元に戻せません。</p></div>
+    </details>
+    <details>
+      <summary>記録したデータはどこにありますか?</summary>
+      <div class="answer"><p>すべてお使いの端末内にのみ保存されています。開発者を含む外部に送信されることはありません。アプリを削除するとデータも消去されます。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/marutsuke-diary.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="buddy-diet">
+    <h2><img class="app-icon" src="/assets/images/apps/buddy-diet/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/buddy-diet/">バディダイエット</a></h2>
+    <details>
+      <summary>どんなアプリですか?</summary>
+      <div class="answer"><p>バディ(相棒キャラクター)と一緒にダイエットを続けるアプリです。バディも同じ期間ダイエットに挑戦していて、毎日の活動カロリーで勝負し、期限日に体重とウエストの減少量で最終決着します。食事の記録は必要ありません。</p></div>
+    </details>
+    <details>
+      <summary>入力するのは何ですか?</summary>
+      <div class="answer"><p>体重とウエストだけです。ウエストは週1回程度で十分で、入力しなくても構いません。歩数と活動カロリーはヘルスケアから自動で読み取ります。</p></div>
+    </details>
+    <details>
+      <summary>ヘルスケアと連携しないと使えませんか?</summary>
+      <div class="answer"><p>連携しなくても、体重・ウエストの記録とチャレンジ期間の機能はご利用いただけます。ただし歩数・活動カロリーが取得できないため、日々の勝負は「データ待ち」の表示になります。連携はiOSの「設定」→「プライバシーとセキュリティ」→「ヘルスケア」からいつでも変更できます。</p></div>
+    </details>
+    <details>
+      <summary>今日の勝敗はいつ決まりますか?</summary>
+      <div class="answer"><p>日付が変わった時点で確定します。日中は勝敗ではなく「リード中」「接戦」「追う展開」といった形勢を表示しています。日中はバディの活動量も時間に応じて按分して比較しているため、朝の時点で一方的に不利になることはありません。確定した勝敗は翌日にホーム画面の「昨日」欄で確認できます。</p></div>
+    </details>
+    <details>
+      <summary>途中でバディを変えられますか?</summary>
+      <div class="answer"><p>1つのチャレンジ期間は同じバディと最後まで一緒に進む仕組みです。期間が終わったあと、次のチャレンジを始めるときに選び直せます。</p></div>
+    </details>
+    <details>
+      <summary>期間の長さは変えられますか?</summary>
+      <div class="answer"><p>チャレンジ開始時に期限日を自由に設定できます(推奨は30日・60日・90日、最短14日・最長120日)。開始後の変更はできません。</p></div>
+    </details>
+    <details>
+      <summary>プレミアムで何ができますか?</summary>
+      <div class="answer"><p>すべてのバディ(ソラ・リン)が選べるようになり、週次レポート、過去のチャレンジ記録の閲覧、バディのボーナスエピソードの常時解放、広告の非表示が利用できます。</p></div>
+    </details>
+    <details>
+      <summary>購入を復元したい / 機種変更したとき</summary>
+      <div class="answer"><p>設定画面(ホーム右上の歯車)→「購入を復元」をタップしてください。購入時と同じApple Accountでサインインしている必要があります。</p>
+<p>なお、体重などの記録データは端末内にのみ保存されるため、機種変更で引き継ぐことはできません(今後のアップデートで対応を検討しています)。</p></div>
+    </details>
+    <details>
+      <summary>サブスクリプションを解約したい</summary>
+      <div class="answer"><p>iOSの「設定」→ ご自身のApple Account →「サブスクリプション」から解約できます。無料トライアル中に解約した場合、料金は発生しません(期間終了の24時間前までに手続きしてください)。</p></div>
+    </details>
+    <details>
+      <summary>通知を止めたい</summary>
+      <div class="answer"><p>設定画面の「夜の報告リマインド」をオフにしてください。時刻の変更もできます。</p></div>
+    </details>
+    <details>
+      <summary>記録したデータはどこにありますか?</summary>
+      <div class="answer"><p>すべてお使いの端末内にのみ保存されています。開発者を含む外部に送信されることはありません。アプリを削除するとデータも消去されます。</p></div>
+    </details>
+    <details>
+      <summary>バディの数値は本物の人のデータですか?</summary>
+      <div class="answer"><p>いいえ。バディの活動量や体重の変化はアプリ内で生成された架空のものです。実在の人物のデータではありません。なお、バディの減量ペースは健康的な範囲(週0.5kg程度が上限)に収まるよう設計しています。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/buddy-diet.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="faq" id="ikitaicho">
+    <h2><img class="app-icon" src="/assets/images/apps/ikitaicho/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/p/4y1b4zrenmdk/apps/ikitaicho/">いきたい帖</a></h2>
+    <details>
+      <summary>どんなアプリですか?</summary>
+      <div class="answer"><p>Instagram や Google マップなどで見つけた「行きたい店」を共有ボタンひとつで保存し、行ったら記録して、二択の比較で自分だけの順位をつけるアプリです。</p></div>
+    </details>
+    <details>
+      <summary>共有ボタンに「いきたい帖」が出ません</summary>
+      <div class="answer"><p>共有シートのアプリの並びを右端までずらし、「その他」から「いきたい帖」をオンにしてください。「お気に入り」に追加すると、次から最初に出ます。</p></div>
+    </details>
+    <details>
+      <summary>共有した店が「未整理」に入りました</summary>
+      <div class="answer"><p>共有の内容から店を特定できなかったものは、「行きたい」タブの「未整理」に入ります。候補から選ぶか、店名を入れるか、地図でピンを置いて保存してください。</p></div>
+    </details>
+    <details>
+      <summary>近くに来ても通知が来ません</summary>
+      <div class="answer"><p>近く通知には、通知の許可と、位置情報の「常に」が必要です。iOS の「設定」→「いきたい帖」で確かめてください。同じ店は 24 時間に 1 回、全体で 1 日 2 回までで、静かな時間帯(初めは 22 時〜翌 7 時)は届きません。</p></div>
+    </details>
+    <details>
+      <summary>「ちかくの店」とは何ですか?</summary>
+      <div class="answer"><p>検索タブでジャンルを選ぶと、現在地の近くの店を近い順に出す機能です。3 回まで無料で試せ、使い切ったあとは広告を見ると 1 日 1 回試せます。買い切りで購入すると、いつでも使えて、一覧の下の広告も出なくなります。店の保存・記録・順位・書き出しは、購入しなくてもすべて使えます。</p></div>
+    </details>
+    <details>
+      <summary>購入を復元したい / 機種変更したとき</summary>
+      <div class="answer"><p>アプリの「行きたい」か「行った」タブ右上の設定 →「購入を復元」をタップしてください。購入時と同じ Apple Account でサインインしている必要があります。</p>
+<p>店や記録は端末の中だけに保存されています(iCloud 同期は行いません)。機種変更の際は、端末のバックアップから新しい端末へ復元するか、クイックスタートで移行すると引き継げます。念のため、「設定」→「データ」→「データを書き出す」で控えを残しておくこともできます(写真は含まれません)。</p></div>
+    </details>
+    <details>
+      <summary>データをすべて消したい</summary>
+      <div class="answer"><p>「設定」→「データ」→「すべてのデータを削除」から削除できます。削除したデータは元に戻せません。</p></div>
+    </details>
+    <details>
+      <summary>保存したデータはどこにありますか?</summary>
+      <div class="answer"><p>すべてお使いの端末の中にだけ保存されています。開発者を含む外部に送信されることはありません。アプリを削除するとデータも消去されます。</p></div>
+    </details>
+    <p class="faq-links"><a href="https://motty00.github.io/privacy-policies/ikitaicho.html">プライバシーポリシー</a> · <a href="#top">ページの先頭へ</a></p>
+  </section>
+  <section class="contact" id="contact">
+    <h2>お問い合わせ</h2>
+    <p>ご質問・不具合のご報告は、メールでお送りください。お使いのアプリ名と、iPhone の機種・iOS のバージョンを書いていただけると助かります。</p>
+    <p class="contact-mail"><a href="mailto:masaki.t.0226@gmail.com">masaki.t.0226@gmail.com</a></p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

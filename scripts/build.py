@@ -296,7 +296,7 @@ def main() -> None:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     base_url = site["base_url"].rstrip("/")
-    common = {"site": site, "t": t, "badges": badges, "css_version": css_version,
+    common = {"t": t, "badges": badges, "css_version": css_version,
               "year": datetime.date.today().year}
 
     def versioned(url: str) -> str:
@@ -305,41 +305,54 @@ def main() -> None:
         digest = hashlib.sha256(local.read_bytes()).hexdigest()[:8]
         return f"{url}?v={digest}"
 
-    def render(template: str, out_path: Path, **context) -> None:
+    def render(page_site: dict, root: str, noindex: bool, template: str, out_path: Path, **context) -> None:
         if "og_image" in context:
             context["og_image"] = versioned(context["og_image"])
-        html = open_external_links_in_new_tab(env.get_template(template).render(**common, **context), base_url)
+        html = env.get_template(template).render(**common, site=page_site, root=root, noindex=noindex, **context)
+        html = open_external_links_in_new_tab(html, base_url)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(html, encoding="utf-8")
 
     groups = [{"id": g, "apps": [a for a in apps if a["group"] == g]} for g in site["groups"]]
-    render("index.html", OUT / "index.html",
-           page_title=t["site_title"], page_description=t["site_description"],
-           canonical_url=f"{base_url}/", og_image=f"{base_url}/assets/images/site/og.png",
-           twitter_card="summary_large_image", groups=groups, apps=apps,
-           structured_data={"@context": "https://schema.org", "@type": "WebSite", "name": t["site_title"],
-                            "url": f"{base_url}/", "description": t["site_description"],
-                            "author": person_data(site, base_url)},
-           hero_apps=[next(a for a in apps if a["slug"] == s) for s in site.get("hero_apps", [])[:3]])
 
-    for app in apps:
-        others = [a for a in apps if a["slug"] != app["slug"] and a["group"] == app["group"]]
-        others += [a for a in apps if a["group"] != app["group"]]
-        render("app.html", OUT / "apps" / app["slug"] / "index.html",
-               page_title=f"{app['name']} | {site['brand']}", page_description=app["description"],
-               canonical_url=f"{base_url}/apps/{app['slug']}/",
-               og_image=f"{base_url}/assets/images/apps/{app['slug']}/og.png",
-               og_type="article", app=app, others=others[:4],
-               og_image_alt=t["icon_alt"].format(name=app["short_name"]),
-               structured_data=app_structured_data(app, base_url, person_data(site, base_url)))
+    def render_pages(out: Path, page_site: dict, root: str, noindex: bool) -> None:
+        """トップ・各アプリ・サポートのページを out に作る。root はサイト内リンクの頭に付けるパス"""
+        page_url = base_url + root
+        render(page_site, root, noindex, "index.html", out / "index.html",
+               page_title=t["site_title"], page_description=t["site_description"],
+               canonical_url=f"{page_url}/", og_image=f"{base_url}/assets/images/site/og.png",
+               twitter_card="summary_large_image", groups=groups, apps=apps,
+               structured_data={"@context": "https://schema.org", "@type": "WebSite", "name": t["site_title"],
+                                "url": f"{base_url}/", "description": t["site_description"],
+                                "author": person_data(page_site, base_url)},
+               hero_apps=[next(a for a in apps if a["slug"] == s) for s in site.get("hero_apps", [])[:3]])
 
-    render("support.html", OUT / "support" / "index.html",
-           page_title=f"{t['support_title']} | {site['brand']}", page_description=t["support_description"],
-           canonical_url=f"{base_url}/support/", og_image=f"{base_url}/assets/images/site/og.png",
-           twitter_card="summary_large_image", apps=apps)
+        for app in apps:
+            others = [a for a in apps if a["slug"] != app["slug"] and a["group"] == app["group"]]
+            others += [a for a in apps if a["group"] != app["group"]]
+            render(page_site, root, noindex, "app.html", out / "apps" / app["slug"] / "index.html",
+                   page_title=f"{app['name']} | {site['brand']}", page_description=app["description"],
+                   canonical_url=f"{page_url}/apps/{app['slug']}/",
+                   og_image=f"{base_url}/assets/images/apps/{app['slug']}/og.png",
+                   og_type="article", app=app, others=others[:4],
+                   og_image_alt=t["icon_alt"].format(name=app["short_name"]),
+                   structured_data=app_structured_data(app, base_url, person_data(page_site, base_url)))
+
+        render(page_site, root, noindex, "support.html", out / "support" / "index.html",
+               page_title=f"{t['support_title']} | {site['brand']}", page_description=t["support_description"],
+               canonical_url=f"{page_url}/support/", og_image=f"{base_url}/assets/images/site/og.png",
+               twitter_card="summary_large_image", apps=apps)
+
+    render_pages(OUT, site, "", False)
+
+    # SNS のリンクなし版(推測しにくい URL に置き、検索にも出さず、どこからもリンクしない)
+    hidden_path = site.get("no_social_path")
+    if hidden_path:
+        hidden_root = "/" + hidden_path.strip("/")
+        render_pages(OUT / hidden_path.strip("/"), {**site, "social": []}, hidden_root, True)
 
     # 見つからない URL で出すページ(GitHub Pages が docs/404.html を使う)
-    render("404.html", OUT / "404.html",
+    render(site, "", False, "404.html", OUT / "404.html",
            page_title=f"{t['not_found_title']} | {site['brand']}", page_description=t["site_description"],
            canonical_url=f"{base_url}/", og_image=f"{base_url}/assets/images/site/og.png", apps=apps)
 

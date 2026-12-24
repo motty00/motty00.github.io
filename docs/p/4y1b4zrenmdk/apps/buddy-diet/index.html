@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>バディダイエット - 歩数と体重の記録 | motty</title>
+<meta name="description" content="相棒(バディ)と毎日の歩数で勝負しながら続ける、ウォーキングと体重の記録アプリです。ひとりで続けるのがむずかしい人のために作りました。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://motty00.github.io/p/4y1b4zrenmdk/apps/buddy-diet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="バディダイエット - 歩数と体重の記録 | motty">
+<meta property="og:description" content="相棒(バディ)と毎日の歩数で勝負しながら続ける、ウォーキングと体重の記録アプリです。ひとりで続けるのがむずかしい人のために作りました。">
+<meta property="og:url" content="https://motty00.github.io/p/4y1b4zrenmdk/apps/buddy-diet/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/apps/buddy-diet/og.png?v=a88c29a4">
+<meta property="og:image:alt" content="バディダイエット のアイコン">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="バディダイエット - 歩数と体重の記録 | motty">
+<meta name="twitter:description" content="相棒(バディ)と毎日の歩数で勝負しながら続ける、ウォーキングと体重の記録アプリです。ひとりで続けるのがむずかしい人のために作りました。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/apps/buddy-diet/og.png?v=a88c29a4">
+<meta name="twitter:image:alt" content="バディダイエット のアイコン">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6799371586">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "HealthApplication", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u76f8\u68d2(\u30d0\u30c7\u30a3)\u3068\u6bce\u65e5\u306e\u6b69\u6570\u3067\u52dd\u8ca0\u3057\u306a\u304c\u3089\u7d9a\u3051\u308b\u3001\u30a6\u30a9\u30fc\u30ad\u30f3\u30b0\u3068\u4f53\u91cd\u306e\u8a18\u9332\u30a2\u30d7\u30ea\u3067\u3059\u3002\u3072\u3068\u308a\u3067\u7d9a\u3051\u308b\u306e\u304c\u3080\u305a\u304b\u3057\u3044\u4eba\u306e\u305f\u3081\u306b\u4f5c\u308a\u307e\u3057\u305f\u3002", "downloadUrl": "https://apps.apple.com/jp/app/id6799371586?pt=129190736\u0026ct=web_site\u0026mt=8", "image": "https://motty00.github.io/assets/images/apps/buddy-diet/og.png", "name": "\u30d0\u30c7\u30a3\u30c0\u30a4\u30a8\u30c3\u30c8 - \u6b69\u6570\u3068\u4f53\u91cd\u306e\u8a18\u9332", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "operatingSystem": "iOS", "url": "https://motty00.github.io/apps/buddy-diet/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/p/4y1b4zrenmdk/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<article class="wrap app-page" style="--accent: #f27a4f">
+  <div class="app-glow" aria-hidden="true"></div>
+  <header class="app-hero">
+    <img class="app-icon app-icon-large" src="/assets/images/apps/buddy-diet/icon.png" alt="バディダイエット のアイコン" width="120" height="120">
+    <div class="app-hero-text">
+      <h1>バディダイエット - 歩数と体重の記録</h1>
+      <p class="app-tagline">相棒と歩数で勝負する、ウォーキングと体重の記録</p>
+      <p class="price-label">無料・App内課金あり</p>
+    </div>
+  </header>
+  <p class="app-description">相棒(バディ)と毎日の歩数で勝負しながら続ける、ウォーキングと体重の記録アプリです。ひとりで続けるのがむずかしい人のために作りました。</p>
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6799371586?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="screenshots" aria-label="画面">
+    <div class="shot-strip">
+      <div class="device"><img src="/assets/images/apps/buddy-diet/screenshot-1.webp" alt="バディダイエット の画面 1" width="300" height="652" loading="eager"></div>
+      <div class="device"><img src="/assets/images/apps/buddy-diet/screenshot-2.webp" alt="バディダイエット の画面 2" width="300" height="652" loading="lazy"></div>
+      <div class="device"><img src="/assets/images/apps/buddy-diet/screenshot-3.webp" alt="バディダイエット の画面 3" width="300" height="652" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>できること</h2>
+    <ul>
+      <li><h3>毎日の勝負は歩数</h3><p>歩数はヘルスケアから自動で取り込み、その日のバディの歩数と比べて勝ち負けが決まります。</p></li>
+      <li><h3>入力は体重だけ</h3><p>食事の記録はいりません。毎日の入力は体重ひとつで、それがそのままバディへの報告になります。</p></li>
+      <li><h3>期限日に最終決着</h3><p>体重の減少量と、歩数の目標を達成した日数の2本勝負。続けた日数や歩いた合計も、バディが称えてくれます。</p></li>
+    </ul>
+  </section>
+
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6799371586?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="app-links">
+    <h2>サポート・ポリシー</h2>
+    <ul class="link-list">
+      <li><a href="/p/4y1b4zrenmdk/support/#buddy-diet">サポート・よくある質問</a></li>
+      <li><a href="https://motty00.github.io/privacy-policies/buddy-diet.html">プライバシーポリシー</a></li>
+    </ul>
+  </section>
+
+  <section class="other-apps">
+    <h2>ほかのアプリ</h2>
+    <div class="app-list">
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/marutsuke-diary/">
+  <img class="app-icon" src="/assets/images/apps/marutsuke-diary/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">まるつけ日記</span>
+    <span class="app-card-tagline">今日の自分を点数で記録する、10秒日記</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/ikitaicho/">
+  <img class="app-icon" src="/assets/images/apps/ikitaicho/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">いきたい帖</span>
+    <span class="app-card-tagline">行きたい店を集めて、行ったら記録する</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/linux-dojo/">
+  <img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Linux道場</span>
+    <span class="app-card-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/git-dojo/">
+  <img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Git道場</span>
+    <span class="app-card-tagline">コミットとブランチの図が動く、Gitの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

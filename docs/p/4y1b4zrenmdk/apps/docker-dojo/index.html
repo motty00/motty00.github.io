@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Docker道場 − 図で学ぶコンテナ入門 | motty</title>
+<meta name="description" content="コマンドを打つと、コンテナやイメージが図になって動く。はじめてのDockerを、手を動かして覚える初心者向けアプリです。レベル1〜4の28レッスンは無料で、PCに何も入れずに始められます。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://motty00.github.io/p/4y1b4zrenmdk/apps/docker-dojo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="Docker道場 − 図で学ぶコンテナ入門 | motty">
+<meta property="og:description" content="コマンドを打つと、コンテナやイメージが図になって動く。はじめてのDockerを、手を動かして覚える初心者向けアプリです。レベル1〜4の28レッスンは無料で、PCに何も入れずに始められます。">
+<meta property="og:url" content="https://motty00.github.io/p/4y1b4zrenmdk/apps/docker-dojo/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/apps/docker-dojo/og.png?v=e4af07ad">
+<meta property="og:image:alt" content="Docker道場 のアイコン">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Docker道場 − 図で学ぶコンテナ入門 | motty">
+<meta name="twitter:description" content="コマンドを打つと、コンテナやイメージが図になって動く。はじめてのDockerを、手を動かして覚える初心者向けアプリです。レベル1〜4の28レッスンは無料で、PCに何も入れずに始められます。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/apps/docker-dojo/og.png?v=e4af07ad">
+<meta name="twitter:image:alt" content="Docker道場 のアイコン">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6792427280">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "EducationalApplication", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u30b3\u30de\u30f3\u30c9\u3092\u6253\u3064\u3068\u3001\u30b3\u30f3\u30c6\u30ca\u3084\u30a4\u30e1\u30fc\u30b8\u304c\u56f3\u306b\u306a\u3063\u3066\u52d5\u304f\u3002\u306f\u3058\u3081\u3066\u306eDocker\u3092\u3001\u624b\u3092\u52d5\u304b\u3057\u3066\u899a\u3048\u308b\u521d\u5fc3\u8005\u5411\u3051\u30a2\u30d7\u30ea\u3067\u3059\u3002\u30ec\u30d9\u30eb1\u301c4\u306e28\u30ec\u30c3\u30b9\u30f3\u306f\u7121\u6599\u3067\u3001PC\u306b\u4f55\u3082\u5165\u308c\u305a\u306b\u59cb\u3081\u3089\u308c\u307e\u3059\u3002", "downloadUrl": "https://apps.apple.com/jp/app/id6792427280?pt=129190736\u0026ct=web_site\u0026mt=8", "image": "https://motty00.github.io/assets/images/apps/docker-dojo/og.png", "name": "Docker\u9053\u5834 \u2212 \u56f3\u3067\u5b66\u3076\u30b3\u30f3\u30c6\u30ca\u5165\u9580", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "operatingSystem": "iOS", "url": "https://motty00.github.io/apps/docker-dojo/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/p/4y1b4zrenmdk/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<article class="wrap app-page" style="--accent: #2370d9">
+  <div class="app-glow" aria-hidden="true"></div>
+  <header class="app-hero">
+    <img class="app-icon app-icon-large" src="/assets/images/apps/docker-dojo/icon.png" alt="Docker道場 のアイコン" width="120" height="120">
+    <div class="app-hero-text">
+      <h1>Docker道場 − 図で学ぶコンテナ入門</h1>
+      <p class="app-tagline">コンテナとイメージが図で動く、Dockerの入門</p>
+      <p class="price-label">無料・App内課金あり</p>
+    </div>
+  </header>
+  <p class="app-description">コマンドを打つと、コンテナやイメージが図になって動く。はじめてのDockerを、手を動かして覚える初心者向けアプリです。レベル1〜4の28レッスンは無料で、PCに何も入れずに始められます。</p>
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6792427280?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="screenshots" aria-label="画面">
+    <div class="shot-strip">
+      <div class="device"><img src="/assets/images/apps/docker-dojo/screenshot-1.webp" alt="Docker道場 の画面 1" width="300" height="652" loading="eager"></div>
+      <div class="device"><img src="/assets/images/apps/docker-dojo/screenshot-2.webp" alt="Docker道場 の画面 2" width="300" height="652" loading="lazy"></div>
+      <div class="device"><img src="/assets/images/apps/docker-dojo/screenshot-3.webp" alt="Docker道場 の画面 3" width="300" height="652" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>できること</h2>
+    <ul>
+      <li><h3>イメージとコンテナの関係が見える</h3><p>docker run でイメージからコンテナが立ち上がる様子や、ボリューム・ネットワーク・ポートのつながりが線と箱で見えます。</p></li>
+      <li><h3>Dockerfile と Compose まで</h3><p>消えるデータの体験から、ボリューム、ネットワーク、Dockerfile、docker compose まで、4つのレベルで順に進みます。</p></li>
+      <li><h3>現場のトラブルを予行演習</h3><p>買い切りの実務シナリオ編では、起動直後に落ちるコンテナ、ポートの競合、DBに繋がらない問題などを解きます。</p></li>
+    </ul>
+  </section>
+
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6792427280?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="app-links">
+    <h2>サポート・ポリシー</h2>
+    <ul class="link-list">
+      <li><a href="/p/4y1b4zrenmdk/support/#docker-dojo">サポート・よくある質問</a></li>
+      <li><a href="https://motty00.github.io/privacy-policies/docker-dojo.html">プライバシーポリシー</a></li>
+    </ul>
+  </section>
+
+  <section class="other-apps">
+    <h2>ほかのアプリ</h2>
+    <div class="app-list">
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/linux-dojo/">
+  <img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Linux道場</span>
+    <span class="app-card-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/git-dojo/">
+  <img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Git道場</span>
+    <span class="app-card-tagline">コミットとブランチの図が動く、Gitの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/code-review-dojo/">
+  <img class="app-icon" src="/assets/images/apps/code-review-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">コードレビュー道場</span>
+    <span class="app-card-tagline">PRの差分を読んで、問題を見抜く練習</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/query-quest/">
+  <img class="app-icon" src="/assets/images/apps/query-quest/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">クエリクエスト</span>
+    <span class="app-card-tagline">カードを並べてSQLを組む、パズルRPG</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

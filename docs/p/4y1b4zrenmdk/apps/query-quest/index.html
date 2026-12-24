@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>クエリクエスト - SQLカードRPG | motty</title>
+<meta name="description" content="キーボードを使わずに、SQLが身につくパズルRPG。カードを並べてクエリを組み、詠唱してモンスターを倒します。冒険の全24ステージは無料で、アカウント登録なしで遊べます。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://motty00.github.io/p/4y1b4zrenmdk/apps/query-quest/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="motty">
+<meta property="og:title" content="クエリクエスト - SQLカードRPG | motty">
+<meta property="og:description" content="キーボードを使わずに、SQLが身につくパズルRPG。カードを並べてクエリを組み、詠唱してモンスターを倒します。冒険の全24ステージは無料で、アカウント登録なしで遊べます。">
+<meta property="og:url" content="https://motty00.github.io/p/4y1b4zrenmdk/apps/query-quest/">
+<meta property="og:image" content="https://motty00.github.io/assets/images/apps/query-quest/og.png?v=bfe0c728">
+<meta property="og:image:alt" content="クエリクエスト のアイコン">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="クエリクエスト - SQLカードRPG | motty">
+<meta name="twitter:description" content="キーボードを使わずに、SQLが身につくパズルRPG。カードを並べてクエリを組み、詠唱してモンスターを倒します。冒険の全24ステージは無料で、アカウント登録なしで遊べます。">
+<meta name="twitter:image" content="https://motty00.github.io/assets/images/apps/query-quest/og.png?v=bfe0c728">
+<meta name="twitter:image:alt" content="クエリクエスト のアイコン">
+<script>
+  // スクロールに合わせて表示する(JS が無いときは最初から全部見える)
+  document.documentElement.classList.add("js");
+  addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  });
+  // 流れる画面の帯を止める・動かすボタン
+  addEventListener("click", function (e) {
+    var button = e.target.closest("[data-marquee-toggle]");
+    if (!button) return;
+    var marquee = document.querySelector(".marquee");
+    var paused = marquee.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.setAttribute("aria-label", paused ? button.dataset.labelPlay : button.dataset.labelPause);
+  });
+</script>
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/site/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6837672022">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "GameApplication", "author": {"@type": "Person", "name": "motty", "url": "https://motty00.github.io/"}, "description": "\u30ad\u30fc\u30dc\u30fc\u30c9\u3092\u4f7f\u308f\u305a\u306b\u3001SQL\u304c\u8eab\u306b\u3064\u304f\u30d1\u30ba\u30ebRPG\u3002\u30ab\u30fc\u30c9\u3092\u4e26\u3079\u3066\u30af\u30a8\u30ea\u3092\u7d44\u307f\u3001\u8a60\u5531\u3057\u3066\u30e2\u30f3\u30b9\u30bf\u30fc\u3092\u5012\u3057\u307e\u3059\u3002\u5192\u967a\u306e\u516824\u30b9\u30c6\u30fc\u30b8\u306f\u7121\u6599\u3067\u3001\u30a2\u30ab\u30a6\u30f3\u30c8\u767b\u9332\u306a\u3057\u3067\u904a\u3079\u307e\u3059\u3002", "downloadUrl": "https://apps.apple.com/jp/app/id6837672022?pt=129190736\u0026ct=web_site\u0026mt=8", "image": "https://motty00.github.io/assets/images/apps/query-quest/og.png", "name": "\u30af\u30a8\u30ea\u30af\u30a8\u30b9\u30c8 - SQL\u30ab\u30fc\u30c9RPG", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "operatingSystem": "iOS", "url": "https://motty00.github.io/apps/query-quest/"}</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=8e3cb842">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/p/4y1b4zrenmdk/"><span class="brand-name">motty</span><span class="brand-tag">AI個人開発</span></a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<article class="wrap app-page" style="--accent: #6b3aa0">
+  <div class="app-glow" aria-hidden="true"></div>
+  <header class="app-hero">
+    <img class="app-icon app-icon-large" src="/assets/images/apps/query-quest/icon.png" alt="クエリクエスト のアイコン" width="120" height="120">
+    <div class="app-hero-text">
+      <h1>クエリクエスト - SQLカードRPG</h1>
+      <p class="app-tagline">カードを並べてSQLを組む、パズルRPG</p>
+      <p class="price-label">無料・App内課金あり</p>
+    </div>
+  </header>
+  <p class="app-description">キーボードを使わずに、SQLが身につくパズルRPG。カードを並べてクエリを組み、詠唱してモンスターを倒します。冒険の全24ステージは無料で、アカウント登録なしで遊べます。</p>
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6837672022?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="screenshots" aria-label="画面">
+    <div class="shot-strip">
+      <div class="device"><img src="/assets/images/apps/query-quest/screenshot-1.webp" alt="クエリクエスト の画面 1" width="300" height="652" loading="eager"></div>
+      <div class="device"><img src="/assets/images/apps/query-quest/screenshot-2.webp" alt="クエリクエスト の画面 2" width="300" height="652" loading="lazy"></div>
+      <div class="device"><img src="/assets/images/apps/query-quest/screenshot-3.webp" alt="クエリクエスト の画面 3" width="300" height="652" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>できること</h2>
+    <ul>
+      <li><h3>カードを並べるだけで、SQLになる</h3><p>手札のカードを並べると、そのまま本物のSQLとして実行されます。書き方が違っても、結果が同じなら正解です。</p></li>
+      <li><h3>SELECT から JOIN まで24ステージ</h3><p>選択の草原・集計の洞窟・結合の古城の3つのワールドで、GROUP BY や LEFT JOIN、サブクエリまで進みます。</p></li>
+      <li><h3>間違えたところから覚えられる</h3><p>正解のあとに解説を読み、間違えたお題は復習リストで解き直せます。冒険のあとは、毎回お題が変わるエンドレスダンジョンへ。</p></li>
+    </ul>
+  </section>
+
+  <div class="store-row"><a class="store-link store-large" href="https://apps.apple.com/jp/app/id6837672022?pt=129190736&amp;ct=web_site&amp;mt=8" rel="noopener noreferrer" target="_blank">  <span class="store-fallback">App Storeで見る</span></a></div>
+
+  <section class="app-links">
+    <h2>サポート・ポリシー</h2>
+    <ul class="link-list">
+      <li><a href="/p/4y1b4zrenmdk/support/#query-quest">サポート・よくある質問</a></li>
+      <li><a href="https://motty00.github.io/privacy-policies/query-quest.html">プライバシーポリシー</a></li>
+    </ul>
+  </section>
+
+  <section class="other-apps">
+    <h2>ほかのアプリ</h2>
+    <div class="app-list">
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/linux-dojo/">
+  <img class="app-icon" src="/assets/images/apps/linux-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Linux道場</span>
+    <span class="app-card-tagline">打ったコマンドが図になって動く、Linux・シェルの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/git-dojo/">
+  <img class="app-icon" src="/assets/images/apps/git-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Git道場</span>
+    <span class="app-card-tagline">コミットとブランチの図が動く、Gitの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/docker-dojo/">
+  <img class="app-icon" src="/assets/images/apps/docker-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">Docker道場</span>
+    <span class="app-card-tagline">コンテナとイメージが図で動く、Dockerの入門</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+<a class="app-card" href="/p/4y1b4zrenmdk/apps/code-review-dojo/">
+  <img class="app-icon" src="/assets/images/apps/code-review-dojo/icon.png" alt="" width="64" height="64" loading="lazy">
+  <span class="app-card-text">
+    <span class="app-card-name">コードレビュー道場</span>
+    <span class="app-card-tagline">PRの差分を読んで、問題を見抜く練習</span>
+  </span>
+  <span class="chevron" aria-hidden="true">›</span>
+</a>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">motty</p>
+      <p class="footer-tagline">自分で使いたいものを、AIと一緒に。</p>
+    </div>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="/p/4y1b4zrenmdk/#apps">アプリ</a>
+      <a href="/p/4y1b4zrenmdk/support/">サポート</a>
+      <a href="/privacy-policies/">プライバシーポリシー一覧</a>
+    </nav>
+  </div>
+  <div class="wrap footer-fine">
+    <p>Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+    <p>© 2026 motty</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -8,7 +8,7 @@
   </nav>
   {% for app in apps %}
   <section class="faq" id="{{ app.slug }}">
-    <h2><img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="36" height="36" loading="lazy"><a href="/apps/{{ app.slug }}/">{{ app.short_name }}</a></h2>
+    <h2><img class="app-icon" src="/assets/images/apps/{{ app.slug }}/icon.png" alt="" width="36" height="36" loading="lazy"><a href="{{ root }}/apps/{{ app.slug }}/">{{ app.short_name }}</a></h2>
     {% for item in app.faq %}
     <details>
       <summary>{{ item.q }}</summary>
