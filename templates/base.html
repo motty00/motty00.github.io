@@ -57,7 +57,7 @@
     <nav class="site-nav" aria-label="メイン">
       <a href="{{ root }}/#apps">{{ t.nav_apps }}</a>
       <a href="{{ root }}/support/">{{ t.nav_support }}</a>
-      {% for account in site.social %}<a class="nav-social" href="{{ account.url }}" rel="me noopener" aria-label="{{ account.name }} {{ account.handle }}"><svg class="x-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>{% endfor %}
+      {% for account in site.social %}{% if account.kind == "x" %}<a class="nav-social" href="{{ account.url }}" rel="me noopener" aria-label="{{ account.name }} {{ account.handle }}"><svg class="x-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>{% else %}<a class="nav-social-text" href="{{ account.url }}" rel="me noopener">{{ account.name }}</a>{% endif %}{% endfor %}
     </nav>
   </div>
 </header>

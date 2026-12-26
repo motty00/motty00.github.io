@@ -301,15 +301,18 @@ details[open] summary::after { content: "−"; }
 .about-mark { width: 64px; height: 64px; border-radius: var(--icon-radius); box-shadow: 0 12px 28px -10px rgb(107 58 160 / 60%); }
 .about-text h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 900; }
 .about-text p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.follow-button { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
+.follow-links { grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; gap: 10px; }
+.follow-button { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
   background: var(--text); color: var(--bg); font-weight: 800; transition: transform .2s var(--ease); }
 .follow-button:hover { text-decoration: none; transform: translateY(-2px); }
+.follow-button:not(.follow-x) { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
 .follow-handle { font-weight: 500; opacity: .7; font-size: 0.88rem; }
 @media (min-width: 720px) {
   .about-card { grid-template-columns: auto 1fr auto; padding: 32px 40px; }
-  .follow-button { grid-column: auto; justify-self: end; }
+  .follow-links { grid-column: auto; justify-self: end; flex-direction: column; align-items: stretch; }
 }
 .nav-social { display: inline-flex; align-items: center; }
+@media (max-width: 560px) { .nav-social-text { display: none; } }
 .x-logo { display: block; flex: none; }
 
 /* フッター */

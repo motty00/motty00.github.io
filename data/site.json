@@ -22,8 +22,24 @@
  "social": [
   {
    "name": "X",
+   "kind": "x",
    "handle": "@motty115304",
-   "url": "https://x.com/motty115304"
+   "url": "https://x.com/motty115304",
+   "label": "X でフォロー"
+  },
+  {
+   "name": "Qiita",
+   "kind": "qiita",
+   "handle": "@motty115304",
+   "url": "https://qiita.com/motty115304",
+   "label": "Qiita の技術記事"
+  },
+  {
+   "name": "note",
+   "kind": "note",
+   "handle": "@motty_dev",
+   "url": "https://note.com/motty_dev",
+   "label": "note の記事"
   }
  ],
  "no_social_path": "p/4y1b4zrenmdk"
