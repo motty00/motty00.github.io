@@ -51,6 +51,14 @@
           "a_html": "<p>プレイ画面の右上にある矢印ボタンで、直前のコマンドを取り消せます。</p>"
         }
       ],
+      "articles": [
+        {
+          "media": "Qiita",
+          "title": "「Permission denied」で止まらない。Linuxのパーミッションをちゃんと理解する",
+          "url": "https://qiita.com/motty115304/items/ed974626a1a1c8f6a481",
+          "date": "2026-12-22"
+        }
+      ],
       "privacy_policy_url": "https://motty00.github.io/privacy-policies/linux-dojo.html",
       "screenshots": [
         "screenshot-1.webp",
@@ -443,6 +451,14 @@
         {
           "q": "バディの数値は本物の人のデータですか?",
           "a_html": "<p>いいえ。バディの活動量や体重の変化はアプリ内で生成された架空のものです。実在の人物のデータではありません。なお、バディの減量ペースは健康的な範囲(週0.5kg程度が上限)に収まるよう設計しています。</p>"
+        }
+      ],
+      "articles": [
+        {
+          "media": "note",
+          "title": "1人だと続かないダイエットを、相棒と競う形にしてみた",
+          "url": "https://note.com/motty_dev/n/n79ddf90b0d95",
+          "date": "2026-12-26"
         }
       ],
       "privacy_policy_url": "https://motty00.github.io/privacy-policies/buddy-diet.html",

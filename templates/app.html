@@ -37,6 +37,17 @@
 
   <div class="store-row">{{ app_store_button(app) }}</div>
 
+  {% if app.get("articles") and not site.get("hide_articles") %}
+  <section class="app-articles">
+    <h2>{{ t.articles_heading }}</h2>
+    <ul class="article-list">
+    {% for article in app.articles %}
+      <li><a href="{{ article.url }}"><span class="article-media">{{ article.media }}</span><span class="article-title">{{ article.title }}</span><time datetime="{{ article.date }}">{{ article.date | replace("-", ".") }}</time></a></li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <section class="app-links">
     <h2>{{ t.links_heading }}</h2>
     <ul class="link-list">

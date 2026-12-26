@@ -349,7 +349,7 @@ def main() -> None:
     hidden_path = site.get("no_social_path")
     if hidden_path:
         hidden_root = "/" + hidden_path.strip("/")
-        render_pages(OUT / hidden_path.strip("/"), {**site, "social": []}, hidden_root, True)
+        render_pages(OUT / hidden_path.strip("/"), {**site, "social": [], "hide_articles": True}, hidden_root, True)
 
     # 見つからない URL で出すページ(GitHub Pages が docs/404.html を使う)
     render(site, "", False, "404.html", OUT / "404.html",

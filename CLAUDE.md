@@ -44,10 +44,10 @@
 ## サイトを作るときの決まり
 
 - **関連記事**: 各アプリの紹介ページ(`apps/<slug>/`)に、関連記事へのリンクを載せられる構成にする。
-  - 記事は `data/apps.json` の各アプリに持たせる想定(例: `"articles": [{"title": …, "url": …, "media": "qiita", "date": …}]`)。
-  - 記事がないアプリでは、関連記事の欄ごと表示しない。
+  - 記事は `data/apps.json` の各アプリの `articles` に足す(`{"media": "Qiita" または "note", "title": …, "url": …, "date": "YYYY-MM-DD"}`)。足したら `scripts/build.py` を実行する。
+  - 記事がないアプリでは、関連記事の欄ごと表示しない(実装済み)。
   - 上の「公開済みの記事」の表と内容をそろえる。
 - **2つの版**: 変更は通常版(`/`)と SNS のリンクなし版(`/p/4y1b4zrenmdk/`)の両方に反映する。`site.json` の `no_social_path` は消さない。
   - SNS のリンク(`site.json` の `social`: X・Qiita・note)は通常版だけに出る。SNS のリンクなし版には出さない。
-  - SNS のリンクなし版で、アプリごとの関連記事リンクを出すかどうかは、作るときに決める。
+  - アプリごとの関連記事も、SNS のリンクなし版には出さない(`build.py` で `hide_articles` を渡している)。
 - **変えてはいけない URL**: `https://motty00.github.io/privacy-policies/…` と `https://motty00.github.io/app-ads.txt`。
